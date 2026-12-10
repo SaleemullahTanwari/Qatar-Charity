@@ -1,0 +1,29 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8E0052"/>
+      <stop offset="100%" stop-color="#6420C8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Charity Heart -->
+  <path d="M48 13 C32 -2 7 10 12 31 C16 48 48 69 48 69 C48 69 80 48 84 31 C89 10 64 -2 48 13Z"
+    fill="url(#logoGradient)"/>
+
+  <!-- Qatar Skyline -->
+  <path d="M25 43 V28 H32 V43 M36 43 V18 H43 V43
+    M47 43 V8 L53 15 V43
+    M57 43 V25 H64 V43
+    M68 43 V32 H75 V43"
+    stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Supporting Hand -->
+  <path d="M15 61 C29 53 39 55 49 59
+    C61 64 72 57 82 51
+    C87 48 92 54 86 59
+    L65 76 C55 84 38 81 26 73
+    L15 67"
+    stroke="url(#logoGradient)" stroke-width="5"
+    stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

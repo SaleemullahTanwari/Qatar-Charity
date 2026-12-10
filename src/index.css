@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #8b1538;
+  --color-brand-dark: #6b0f2e;
+  --color-brand-soft: #f6e6ec;
+  --color-cocoa: #4a3328;
+}
+
+@layer components {
+  /* har section ka same left-right gap */
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  /* har section ki same upar-neeche spacing */
+  .section {
+    @apply py-14 sm:py-16 lg:py-24;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* sticky navbar ke neeche heading chhup na jaye */
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply antialiased text-slate-800;
+  /* koi element screen se bahar nikle to side-scroll na bane */
+  overflow-x: clip;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ===== Home hero animations ===== */
+@keyframes qc-ring { 0% { transform: scale(.85); opacity: .5 } 100% { transform: scale(1.6); opacity: 0 } }
+@keyframes qc-spin { to { transform: rotate(360deg) } }
+@keyframes qc-beat { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.08) } }
+@keyframes qc-fade { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.qc-ring { animation: qc-ring 3.2s ease-out infinite }
+.qc-spin { animation: qc-spin 20s linear infinite }
+.qc-beat { animation: qc-beat 2s ease-in-out infinite }
+.qc-fade { animation: qc-fade .7s ease-out both }
+@media (prefers-reduced-motion: reduce) {
+  .qc-ring, .qc-spin, .qc-beat, .qc-fade { animation: none }
+  html { scroll-behavior: auto }
+}
