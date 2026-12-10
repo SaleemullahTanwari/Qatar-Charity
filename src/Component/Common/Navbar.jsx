@@ -64,31 +64,33 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden shrink-0 items-center gap-3 text-[15px] font-semibold xl:flex">
-          <Link to="/login" className={`mr-3 transition-colors duration-300 ${isScrolled ? 'text-slate-700 hover:text-[#8B1C3F]' : 'text-white hover:text-pink-200'}`}>
-            Log in
-          </Link>
-          <Link to="/donate" className="rounded bg-gradient-to-b from-[#c42a5c] to-[#b0224f] px-4 py-2.5 text-white shadow-none transition hover:brightness-110">
-            Donate Now
-          </Link>
-          <Link to="/dashboard" className="rounded bg-gradient-to-r from-[#6EBE51] to-[#013702] px-4 py-2.5 text-white shadow-none transition hover:brightness-105">
-            Dashboard
-          </Link>
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden shrink-0 items-center gap-3 text-[15px] font-semibold xl:flex">
+            <Link to="/login" className={`mr-3 transition-colors duration-300 ${isScrolled ? 'text-slate-700 hover:text-[#8B1C3F]' : 'text-white hover:text-pink-200'}`}>
+              Log in
+            </Link>
+            <Link to="/donate" className="rounded bg-gradient-to-b from-[#c42a5c] to-[#b0224f] px-4 py-2.5 text-white shadow-none transition hover:brightness-110">
+              Donate Now
+            </Link>
+            <Link to="/dashboard" className="rounded bg-gradient-to-r from-[#6EBE51] to-[#013702] px-4 py-2.5 text-white shadow-none transition hover:brightness-105">
+              Dashboard
+            </Link>
+          </div>
           <button type="button" className={`rounded shadow-none border px-3 py-2 text-sm transition-colors duration-300 ${isScrolled ? 'border-[#0F172A] text-[#0F172A] hover:bg-slate-100' : 'border-white/80 text-white hover:bg-white/10'}`}>
             AR
           </button>
-        </div>
 
-        <button
-          type="button"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-          className={`shrink-0 xl:hidden transition-colors duration-300 ${isScrolled ? 'text-[#0F172A]' : 'text-white'}`}
-          onClick={() => setOpen((isOpen) => !isOpen)}
-        >
-          {open ? <LuX size={28} /> : <LuMenu size={28} />}
-        </button>
+          <button
+            type="button"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
+            aria-controls="primary-navigation"
+            className={`shrink-0 xl:hidden transition-colors duration-300 ${isScrolled ? 'text-[#0F172A]' : 'text-white'}`}
+            onClick={() => setOpen((isOpen) => !isOpen)}
+          >
+            {open ? <LuX size={28} /> : <LuMenu size={28} />}
+          </button>
+        </div>
       </nav>
 
       {open && (

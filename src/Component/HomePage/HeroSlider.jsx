@@ -11,8 +11,7 @@ const slides = [
     badge: 'RACA Approved Platform',
     title: 'Make a Difference in Qatar',
     description: 'Join thousands of donors helping communities across Qatar through verified, RACA-approved charities.',
-    image: '/images/hero-hands.jpg',
-    fallback: 'https://images.unsplash.com/photo-1562709902-31c9a3b1ad5c?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1562709902-31c9a3b1ad5c?w=1200&auto=format&fit=crop&q=80',
   },
   {
     badge: 'Transparent Donations',
@@ -108,11 +107,6 @@ export default function HeroSlider() {
                 key={`img-${active}`}
                 src={slide.image}
                 alt="Charity and donation"
-                onError={(e) => {
-                  if (slide.fallback && e.currentTarget.src !== slide.fallback) {
-                    e.currentTarget.src = slide.fallback
-                  }
-                }}
                 className="qc-fade h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-black/25" />

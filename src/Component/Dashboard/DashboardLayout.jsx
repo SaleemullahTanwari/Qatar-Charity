@@ -95,7 +95,9 @@ export default function DashboardLayout() {
               <Menu size={24} />
             </button>
             <h2 className="truncate text-lg font-semibold text-[#4A3A31] sm:text-xl md:text-2xl">
-              Dashboard
+              <Link to="/" className="cursor-pointer transition-colors duration-200 hover:text-[#762F35]">
+                Dashboard
+              </Link>
             </h2>
           </div>
 

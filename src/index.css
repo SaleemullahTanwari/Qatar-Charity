@@ -18,6 +18,47 @@
   }
 }
 
+@layer base {
+  :where(
+    a[href],
+    button:not(:disabled),
+    [role="button"],
+    input,
+    select,
+    textarea
+  ) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  :where(.group img) {
+    transition: transform 250ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(a[href]:not([class*="hover:"])):hover {
+      opacity: 0.85;
+    }
+
+    :where(button:not(:disabled):not([class*="hover:"]), [role="button"]:not([class*="hover:"])):hover {
+      filter: brightness(1.06);
+    }
+
+    :where(div, article)[class*="shadow-sm"]:not([class*="hover:"]):hover {
+      box-shadow: 0 8px 20px -8px rgb(139 21 56 / 16%);
+    }
+
+    :where(.group:hover img) {
+      transform: scale(1.03);
+    }
+  }
+
+  :where(button:not(:disabled):not([class*="active:"]), [role="button"]:not([class*="active:"])):active {
+    transform: scale(0.98);
+  }
+}
+
 html {
   scroll-behavior: smooth;
   /* sticky navbar ke neeche heading chhup na jaye */
@@ -51,4 +92,9 @@ video {
 @media (prefers-reduced-motion: reduce) {
   .qc-ring, .qc-spin, .qc-beat, .qc-fade { animation: none }
   html { scroll-behavior: auto }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

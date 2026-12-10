@@ -21,7 +21,7 @@ export function PageTitle({ children }) {
 
 export function Card({ children, className = '' }) {
   return (
-    <div className={`min-w-0 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5 lg:p-6 ${className}`}>
+    <div className={`min-w-0 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5 lg:p-6 ${className}`}>
       {children}
     </div>
   );
@@ -37,7 +37,7 @@ export function CardTitle({ children, className = 'mb-6' }) {
 
 export function StatCard({ label, value }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5">
       <p className="mb-1 text-sm text-slate-600">{label}</p>
       <p className="break-words text-2xl font-bold leading-tight text-[#762F35]">{value}</p>
     </div>
@@ -150,15 +150,22 @@ export function DataTable({
               <tr
                 key={row[rowKey]}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
+                onKeyDown={onRowClick ? (event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onRowClick(row);
+                  }
+                } : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
                 className={`border-b border-slate-200 ${
-                  onRowClick ? 'cursor-pointer' : ''
+                  onRowClick ? 'cursor-pointer hover:bg-[#E8DDD8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#762F35] active:bg-[#DDD0C8]' : ''
                 } ${
                   selected
                     ? 'bg-[#E8DDD8]'
                     : index % 2 === 0
                     ? 'bg-[#F2EDEA]'
                     : 'bg-white'
-                }`}
+                } transition-colors duration-150 ease-out`}
               >
                 {columns.map((col) => (
                   <td key={col.key} className="whitespace-nowrap px-4 py-3 text-sm sm:px-6 sm:py-3.5 sm:text-[15px]">
