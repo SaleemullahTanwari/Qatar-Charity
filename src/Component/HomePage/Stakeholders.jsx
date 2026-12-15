@@ -16,15 +16,15 @@ export default function Stakeholders() {
   const sandi = t('stakeholders.sandiPoints', { returnObjects: true })
 
   return (
-    <section className="section bg-[#fafbfd]">
+    <section className="section bg-[#fafbfd] mt-[-50px]">
       <div className="wrap">
         {/* Heading */}
         <div data-aos="fade-up" className="text-center">
-          <div className="mx-auto mb-4 h-[3px] w-14 bg-brand" />
+          <div className="mx-auto mb-4 h-[3px] w-15 bg-brand" />
           <h2 className="text-3xl font-bold text-[#111827] sm:text-4xl lg:text-5xl">
             {t('stakeholders.title')}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
             {t('stakeholders.description')}
           </p>
         </div>

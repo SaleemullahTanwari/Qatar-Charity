@@ -21,7 +21,10 @@
     "noRecords": "No records found.",
     "noResults": "No results found",
     "tryDifferentSearch": "Try a different search or reset the filters.",
-    "resetFilters": "Reset filters"
+    "resetFilters": "Reset filters",
+    "cancel": "Cancel",
+    "close": "Close",
+    "currencyQAR": "QAR"
   },
   "overview": {
     "donationTrends": "Donation Trends",
@@ -34,7 +37,56 @@
       "pending": "Show Pending",
       "failed": "Show Failed"
     },
-    "noDonations": "No donations found."
+    "noDonations": "No donations found.",
+    "addButton": "Add Donation",
+    "addTitle": "Add Donation",
+    "remove": "Remove",
+    "removeTitle": "Remove Donation",
+    "removeConfirm": "Are you sure you want to remove this donation?",
+    "form": {
+      "txnId": "Txn ID",
+      "amount": "Amount (QAR)",
+      "donorPlaceholder": "e.g. Ahmed Al-Thani",
+      "campaignPlaceholder": "Select or type campaign",
+      "selectMethod": "Select method"
+    },
+    "errors": {
+      "donor": "Donor name is required.",
+      "campaign": "Campaign is required.",
+      "amount": "Enter an amount greater than 0.",
+      "method": "Select a payment method.",
+      "date": "Date is required."
+    }
+  },
+  "campaigns": {
+    "createTitle": "Create New Campaign",
+    "fields": {
+      "name": "Campaign Name",
+      "category": "Category",
+      "goal": "Goal Amount"
+    },
+    "placeholders": {
+      "name": "e.g. Food Relief Program",
+      "goal": "50000"
+    },
+    "categories": {
+      "Medical": "Medical",
+      "Education": "Education",
+      "Food Relief": "Food Relief",
+      "Orphan Support": "Orphan Support",
+      "Emergency Relief": "Emergency Relief",
+      "Water & Sanitation": "Water & Sanitation"
+    },
+    "errors": {
+      "nameRequired": "Campaign name is required.",
+      "goalInvalid": "Enter a goal amount greater than 0."
+    },
+    "removeTitle": "Remove Campaign",
+    "removeConfirm": "Are you sure you want to remove this campaign?",
+    "remove": "Remove",
+    "close": "Close",
+    "deleteCampaign": "Remove {{name}}",
+    "noCampaigns": "No campaigns found."
   },
   "authority": {
     "alerts": {
@@ -113,6 +165,7 @@
     "Update Password": "Update Password",
     "Preferences": "Preferences",
     "Cancel": "Cancel",
+    "Actions": "Actions",
     "Registered Donors": "Registered Donors",
     "Add New Donor": "Add New Donor",
     "Export Donor Report": "Export Donor Report",
@@ -148,6 +201,7 @@
     "Credit Card": "Credit Card",
     "Mobile Wallet": "Mobile Wallet",
     "Debit Card": "Debit Card",
+    "Cash": "Cash",
     "Medical": "Medical",
     "Education": "Education",
     "Emergency": "Emergency",

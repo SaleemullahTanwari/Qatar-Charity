@@ -184,6 +184,67 @@
     "efficiency": "Coordination Efficiency",
     "noDuplicates": "No duplicate assistance"
   },
+  "supportForm": {
+    "title": "Support Our Mission",
+    "subtitle": "Fill out the form below to volunteer, donate, or ask us anything.",
+    "sections": {
+      "personalInformation": "Personal Information",
+      "help": "How Would You Like to Help?",
+      "message": "Your Message",
+      "contactPreference": "Contact Preference",
+      "consentAgreement": "Consent & Agreement"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "phone": "Phone Number (WhatsApp)",
+      "email": "Email Address",
+      "helpType": "I Want To",
+      "message": "Why do you want to support our cause?",
+      "uploadDocuments": "Upload Documents (Optional)",
+      "contactMethod": "How would you prefer us to contact you?"
+    },
+    "placeholders": {
+      "fullName": "Full Name",
+      "email": "Email Address"
+    },
+    "help": {
+      "volunteer": "Volunteer",
+      "donate": "Donate",
+      "partner": "Partner with us",
+      "question": "Ask a question"
+    },
+    "contactMethods": {
+      "whatsapp": "WhatsApp",
+      "phone": "Phone call",
+      "email": "Email"
+    },
+    "uploadHint": "Upload relevant documents (PDF, Word, Images)",
+    "maxFileSize": "Maximum {{maxSize}} MB per file.",
+    "maxFiles_one": "Up to {{count}} file",
+    "maxFiles_other": "Up to {{count}} files",
+    "chooseFiles": "Choose Files",
+    "consent": "I confirm that the information I've provided is accurate and I consent to being contacted via my selected method. I agree to the Privacy Policy and understand my data will be processed for the purpose of handling this request.",
+    "confidentialNote": "Your details are kept confidential and won't be shared without permission.",
+    "responseTime": "We usually respond within 1-2 working days.",
+    "cancel": "Cancel",
+    "submit": "Submit via WhatsApp",
+    "close": "Close",
+    "removeFile": "Remove {{name}}",
+    "errors": {
+      "fullNameRequired": "Full name is required.",
+      "phoneRequired": "Phone number is required.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "emailRequired": "Email address is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "helpRequired": "Please select how you'd like to help.",
+      "messageRequired": "Please tell us why you want to support our cause.",
+      "contactMethodRequired": "Please select your preferred contact method.",
+      "consentRequired": "Please accept the consent agreement.",
+      "fileTooLarge": "{{name}} is larger than {{maxSize}} MB.",
+      "maxFilesReached_one": "You can upload up to {{count}} file.",
+      "maxFilesReached_other": "You can upload up to {{count}} files."
+    }
+  },
   "trust": {
     "title": "Trusted by Qatar's Charitable Community",
     "description": "Fully integrated with Sandi for transparent, regulated charitable giving.",

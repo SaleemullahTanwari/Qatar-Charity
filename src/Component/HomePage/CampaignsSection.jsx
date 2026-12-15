@@ -39,7 +39,7 @@ export default function CampaignsSection() {
   const campaignContent = t('campaigns.items', { returnObjects: true })
 
   return (
-    <section className="w-full bg-[#FAFAFA] py-16 md:py-24 px-4 sm:px-6 lg:px-8 font-sans">
+    <section className="w-full bg-[#FAFAFA] py-16 md:py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-[1200px] mx-auto">
         
         {/* ================= HEADER SECTION ================= */}

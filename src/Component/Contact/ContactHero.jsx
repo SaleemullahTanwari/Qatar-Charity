@@ -12,12 +12,12 @@ const ContactHero = () => {
       <div 
         className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
         style={{ 
-          // Aap yahan apni local image ka path bhi laga sakte hain, jaise: '/images/contact-hero.jpg'
+         
           backgroundImage: `url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop')` 
         }}
       />
 
-      {/* 2. DARK OVERLAY (Image ko thora dark kiya hai taake white text pop ho) */}
+     
       <div className="absolute inset-0 -z-10 bg-[#2D141A]/80 mix-blend-multiply" />
 
       {/* 3. DECORATIVE CIRCLES (Sides par halke circles) */}
@@ -49,9 +49,9 @@ const ContactHero = () => {
           data-aos="fade-up"
           data-aos-delay="140"
           data-aos-duration="700"
-          className="mb-8 max-w-3xl text-base leading-relaxed text-white/90 sm:mb-10 sm:text-lg sm:leading-relaxed lg:text-xl"
+          className="mb- max-w-3xl text-base leading-relaxed text-white/90 sm:mb-10 sm:text-lg sm:leading-relaxed lg:text-xl"
         >
-          {t('hero.description')} <span className="mt-2 inline-block rounded-md bg-[#9D2855]/80 px-3 py-1 font-semibold text-white sm:mt-0">{t('hero.responseTime')}</span>.
+          {t('hero.description')} <span className="mt-4 inline-block rounded bg-[#9D1255]/40 px-3 py-2 font-semibold text-white sm:mt-3">{t('hero.responseTime')}</span>
         </p>
 
         {/* Buttons Container */}
@@ -65,7 +65,7 @@ const ContactHero = () => {
           {/* Button 1: View Campaigns */}
           <Link 
             to="/campaigns" 
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#801c3d] to-[#9D2855] px-8 py-3 text-base font-semibold text-white shadow-lg transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D141A] sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded bg-gradient-to-r from-[#801c3d] to-[#9D2855] px-6 py-3 text-base font-semibold text-white shadow-lg transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D141A] sm:w-auto"
           >
             {t('hero.viewCampaigns')}
           </Link>
@@ -73,7 +73,7 @@ const ContactHero = () => {
           {/* Button 2: Get Started (Outline) */}
           <Link 
             to="/signup" 
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-white bg-transparent px-8 py-3 text-base font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:text-[#9D2855] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D141A] sm:w-auto"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded border-1 border-white bg-transparent px-7 py-[11px] text-base font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:text-[#9D2855] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D141A] sm:w-auto"
           >
             {t('hero.getStarted')}
           </Link>

@@ -21,7 +21,10 @@
     "noRecords": "کوئی ریکارڈ نہیں ملا۔",
     "noResults": "کوئی نتیجہ نہیں ملا",
     "tryDifferentSearch": "تلاش تبدیل کریں یا فلٹرز دوبارہ ترتیب دیں۔",
-    "resetFilters": "فلٹرز دوبارہ ترتیب دیں"
+    "resetFilters": "فلٹرز دوبارہ ترتیب دیں",
+    "cancel": "منسوخ کریں",
+    "close": "بند کریں",
+    "currencyQAR": "قطری ریال"
   },
   "overview": {
     "donationTrends": "عطیات کے رجحانات",
@@ -34,7 +37,56 @@
       "pending": "زیرِ التوا دکھائیں",
       "failed": "ناکام دکھائیں"
     },
-    "noDonations": "کوئی عطیہ نہیں ملا۔"
+    "noDonations": "کوئی عطیہ نہیں ملا۔",
+    "addButton": "عطیہ شامل کریں",
+    "addTitle": "عطیہ شامل کریں",
+    "remove": "ہٹائیں",
+    "removeTitle": "عطیہ ہٹائیں",
+    "removeConfirm": "کیا آپ واقعی یہ عطیہ ہٹانا چاہتے ہیں؟",
+    "form": {
+      "txnId": "لین دین کی شناخت",
+      "amount": "رقم (قطری ریال)",
+      "donorPlaceholder": "مثلاً احمد آل ثانی",
+      "campaignPlaceholder": "مہم منتخب کریں یا درج کریں",
+      "selectMethod": "طریقۂ ادائیگی منتخب کریں"
+    },
+    "errors": {
+      "donor": "عطیہ دہندہ کا نام درج کریں۔",
+      "campaign": "مہم منتخب کریں۔",
+      "amount": "صفر سے زیادہ رقم درج کریں۔",
+      "method": "ادائیگی کا طریقہ منتخب کریں۔",
+      "date": "تاریخ درج کریں۔"
+    }
+  },
+  "campaigns": {
+    "createTitle": "نئی مہم بنائیں",
+    "fields": {
+      "name": "مہم کا نام",
+      "category": "زمرہ",
+      "goal": "ہدف کی رقم"
+    },
+    "placeholders": {
+      "name": "مثلاً خوراک کی امدادی مہم",
+      "goal": "50000"
+    },
+    "categories": {
+      "Medical": "طبی",
+      "Education": "تعلیم",
+      "Food Relief": "خوراک کی امداد",
+      "Orphan Support": "یتیموں کی معاونت",
+      "Emergency Relief": "ہنگامی امداد",
+      "Water & Sanitation": "پانی اور صفائی"
+    },
+    "errors": {
+      "nameRequired": "مہم کا نام درج کریں۔",
+      "goalInvalid": "صفر سے زیادہ ہدف کی رقم درج کریں۔"
+    },
+    "removeTitle": "مہم ہٹائیں",
+    "removeConfirm": "کیا آپ واقعی یہ مہم ہٹانا چاہتے ہیں؟",
+    "remove": "ہٹائیں",
+    "close": "بند کریں",
+    "deleteCampaign": "{{name}} کو ہٹائیں",
+    "noCampaigns": "کوئی مہم نہیں ملی۔"
   },
   "authority": {
     "alerts": {
@@ -113,6 +165,7 @@
     "Update Password": "پاس ورڈ اپ ڈیٹ کریں",
     "Preferences": "ترجیحات",
     "Cancel": "منسوخ کریں",
+    "Actions": "عمل",
     "Registered Donors": "رجسٹرڈ عطیہ دہندگان",
     "Add New Donor": "نیا عطیہ دہندہ شامل کریں",
     "Export Donor Report": "عطیہ دہندگان کی رپورٹ برآمد کریں",
@@ -148,6 +201,7 @@
     "Credit Card": "کریڈٹ کارڈ",
     "Mobile Wallet": "موبائل والیٹ",
     "Debit Card": "ڈیبٹ کارڈ",
+    "Cash": "نقد",
     "Medical": "طبی",
     "Education": "تعلیم",
     "Emergency": "ہنگامی",

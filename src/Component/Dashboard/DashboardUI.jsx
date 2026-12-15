@@ -19,15 +19,15 @@ export const matchesSearch = (row, fields, query) => {
 export function PageTitle({ children }) {
   const text = useDashboardText();
   return (
-    <h2 className="mb-5 text-2xl font-bold leading-tight tracking-tight text-[#5A4030] sm:mb-6 sm:text-[28px]">
+    <h2 data-aos="fade-down" className="mb-5 text-2xl font-bold leading-tight tracking-tight text-[#5A4030] sm:mb-6">
       {text(children)}
     </h2>
   );
 }
 
-export function Card({ children, className = '' }) {
+export function Card({ children, className = '', delay }) {
   return (
-    <div className={`min-w-0 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5 lg:p-6 ${className}`}>
+    <div data-aos="fade-up" data-aos-delay={delay} className={`min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5 ${className}`}>
       {children}
     </div>
   );
@@ -59,7 +59,7 @@ export function SearchBox({ value, onChange, placeholder = 'Search...' }) {
   return (
     <div className="relative w-full sm:max-w-[340px] sm:flex-1 md:flex-none">
       <Search
-        size={18}
+        size={16}
         className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 rtl:left-auto rtl:right-3.5"
       />
       <input
@@ -67,13 +67,13 @@ export function SearchBox({ value, onChange, placeholder = 'Search...' }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={t(`placeholders.${placeholder}`, placeholder)}
-        className="w-full bg-white border border-gray-200 h-11 rounded-lg pl-10 pr-4 text-[15px] text-[#19334F] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-4 rtl:pr-10"
+        className="h-10 w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-[#19334F] placeholder:text-slate-500 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-4 rtl:pr-10"
       />
     </div>
   );
 }
 
-export function FilterSelect({ label, value, onChange, options }) {
+export function FilterSelect({ label, value, onChange, options, getOptionLabel }) {
   const { t } = useTranslation('dashboard');
 
   return (
@@ -81,16 +81,16 @@ export function FilterSelect({ label, value, onChange, options }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none w-full bg-white border border-gray-200 h-11 rounded-lg pl-4 pr-10 text-[15px] text-[#19334F] focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 cursor-pointer rtl:pl-10 rtl:pr-4"
+        className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-4 pr-10 text-sm text-[#19334F] transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-10 rtl:pr-4"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>
-            {t(`filters.${label}`, label)}: {t(`values.${opt}`, t(`labels.${opt}`, opt))}
+            {t(`filters.${label}`, label)}: {getOptionLabel ? getOptionLabel(opt) : t(`values.${opt}`, t(`labels.${opt}`, opt))}
           </option>
         ))}
       </select>
       <ChevronDown
-        size={18}
+        size={16}
         className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#19334F] rtl:right-auto rtl:left-3.5"
       />
     </div>
@@ -98,7 +98,7 @@ export function FilterSelect({ label, value, onChange, options }) {
 }
 
 export function FilterBar({ children }) {
-  return <div className="flex flex-wrap items-center gap-3">{children}</div>;
+  return <div className="flex flex-col items-stretch gap-3 sm:grid sm:grid-cols-2 md:flex md:flex-row md:flex-wrap md:items-center">{children}</div>;
 }
 
 export function ShowingCount({ shown, total, className = 'xl:ml-4' }) {
@@ -126,7 +126,7 @@ export function ActionButton({ color = 'maroon', children, onClick, className = 
     <button
       type={type}
       onClick={onClick}
-      className={`${buttonColors[color]} inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium leading-snug text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#762F35]/60 sm:px-5 sm:text-[15px] ${className}`}
+      className={`${buttonColors[color]} inline-flex h-10 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium leading-snug text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#762F35]/60 ${className}`}
     >
       {text(children)}
     </button>
@@ -145,14 +145,14 @@ export function DataTable({
   const { t } = useTranslation('dashboard');
 
   return (
-    <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-slate-100">
-      <table className="w-full min-w-[800px] border-collapse">
+    <div className="max-h-[520px] w-full min-w-0 overflow-auto rounded-xl border border-slate-200 shadow-sm">
+      <table className="w-full min-w-[560px] border-collapse">
         <thead>
           <tr className="bg-[#762F35] text-white">
             {columns.map((col) => (
               <th
                 key={col.key}
-                className="whitespace-nowrap px-4 py-3 text-center text-sm font-semibold sm:px-6 sm:py-4 sm:text-[15px]"
+                className="sticky top-0 z-10 whitespace-nowrap bg-[#762F35] px-3 py-3 text-center text-xs font-semibold uppercase tracking-wide sm:px-4 sm:text-[13px]"
               >
                 {t(`labels.${col.label}`, col.label)}
               </th>
@@ -160,7 +160,7 @@ export function DataTable({
           </tr>
         </thead>
 
-        <tbody className={`${textClass} text-[15px] text-left`}>
+        <tbody className={`${textClass} text-left text-[13px] sm:text-sm`}>
           {rows.map((row, index) => {
             const selected = selectedKeys.includes(row[rowKey]);
             return (
@@ -182,10 +182,10 @@ export function DataTable({
                     : index % 2 === 0
                     ? 'bg-[#F2EDEA]'
                     : 'bg-white'
-                } transition-colors duration-150 ease-out`}
+                } qc-row-in transition-colors duration-200 ease-out`}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className="whitespace-nowrap px-4 py-3 text-sm sm:px-6 sm:py-3.5 sm:text-[15px]">
+                  <td key={col.key} className="whitespace-nowrap px-3 py-2.5 text-[13px] tabular-nums sm:px-4 sm:py-3 sm:text-sm">
                     {t(`values.${row[col.key]}`, row[col.key])}
                   </td>
                 ))}
@@ -237,7 +237,7 @@ export function Modal({ open, onClose, title, children }) {
   return createPortal(
     <div
       onClick={() => closeRef.current()}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/40 backdrop-blur-sm qc-backdrop-in transition-opacity duration-200 sm:p-6 ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -246,7 +246,7 @@ export function Modal({ open, onClose, title, children }) {
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className={`max-h-[90vh] w-full max-w-[480px] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl transition-all duration-200 sm:p-7 ${
+        className={`max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl qc-modal-in transition-all duration-200 sm:p-6 ${
           visible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3'
         }`}
       >

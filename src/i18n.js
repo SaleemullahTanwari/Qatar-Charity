@@ -18,7 +18,7 @@ i18n
     fallbackLng: 'en',
     supportedLngs: ['en', 'ur'],
     defaultNS: 'translation',
-    ns: ['translation'],
+    ns: ['translation', 'contact', 'home', 'dashboard'],
     load: 'languageOnly',
     nonExplicitSupportedLngs: false,
     fallbackNS: 'translation',

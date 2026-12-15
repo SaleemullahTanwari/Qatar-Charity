@@ -32,7 +32,10 @@ export default function DashboardLayout() {
   const { t, i18n } = useTranslation('dashboard');
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false); // mobile drawer
-  const isUrdu = (i18n.resolvedLanguage || i18n.language).startsWith('ur');
+  const activeLanguage = (i18n.resolvedLanguage || i18n.language).split('-')[0];
+  const isRtl = activeLanguage === 'ur';
+  const nextLanguage = activeLanguage === 'ur' ? 'en' : 'ur';
+  const nextLanguageLabel = nextLanguage === 'en' ? 'englishShort' : 'urduShort';
 
   return (
     <div className="flex min-h-screen bg-[#F3F0ED] font-sans">
@@ -47,7 +50,7 @@ export default function DashboardLayout() {
       {/* SIDEBAR */}
       <aside
         className={`fixed inset-y-0 left-0 z-30 flex w-64 max-w-[calc(100vw-2rem)] flex-col bg-[#762F35] text-white transition-transform duration-200 rtl:left-auto rtl:right-0 lg:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : isUrdu ? 'translate-x-full' : '-translate-x-full'
+          sidebarOpen ? 'translate-x-0' : isRtl ? 'translate-x-full' : '-translate-x-full'
         }`}
       >
         <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:h-20 sm:px-6">
@@ -105,10 +108,19 @@ export default function DashboardLayout() {
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-4 md:gap-6">
             <button
-              onClick={() => i18n.changeLanguage(isUrdu ? 'en' : 'ur')}
-              className="rounded-lg border border-slate-800 px-2.5 py-1 text-sm font-semibold text-slate-800 transition hover:bg-gray-50 sm:px-3 sm:text-base"
+              type="button"
+              onClick={() => i18n.changeLanguage(nextLanguage)}
+              aria-label={nextLanguage === 'ur' ? 'Switch to Urdu' : 'Switch to English'}
+              className="lang-btn inline-flex h-9 min-w-[64px] items-center justify-center rounded-lg border border-slate-800 px-4 py-0 leading-none font-semibold text-slate-800 transition hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-[#8B1538] focus-visible:ring-offset-2"
             >
-              {isUrdu ? t('englishShort') : t('urduShort')}
+              <span
+                lang={nextLanguage}
+                className={`lang-btn-label block leading-none ${
+                  nextLanguage === 'ur' ? 'lang-btn-label-ur' : 'lang-btn-label-en'
+                }`}
+              >
+                {t(nextLanguageLabel)}
+              </span>
             </button>
 
             <button

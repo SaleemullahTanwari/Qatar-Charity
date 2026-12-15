@@ -5,6 +5,7 @@
   --color-brand-dark: #6b0f2e;
   --color-brand-soft: #f6e6ec;
   --color-cocoa: #4a3328;
+  --font-urdu: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
 }
 
 @layer components {
@@ -78,6 +79,90 @@ html[dir="rtl"] .text-right {
   text-align: left;
 }
 
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+html[lang="ur"] body :where(*) {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="ur"] :where(button, th, td, label, input, select, textarea, [class*="rounded-full"]) {
+  line-height: 1.55;
+}
+
+html[lang="ur"] .lang-btn {
+  line-height: 1 !important;
+}
+
+html[lang="ur"] .lang-btn-label {
+  line-height: 1 !important;
+}
+
+html[lang="ur"] :where(button, th, [class*="rounded-full"]) {
+  font-weight: 600;
+}
+
+html[lang="ur"] :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+html[lang="ur"] :where(input, textarea)::placeholder {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="ur"] .font-ltr,
+html[lang="ur"] [dir="ltr"] {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.font-heading {
+  font-family: "Cormorant Garamond", serif;
+}
+
+html[lang="ur"] .font-heading {
+  font-family: var(--font-urdu);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.lang-btn {
+  line-height: 1 !important;
+}
+
+.lang-btn-label {
+  display: block;
+  line-height: 1;
+}
+
+.lang-btn-label-ur {
+  font-family: var(--font-urdu);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  transform: translateY(-0.06em);
+}
+
+.lang-btn-label-en {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+html[lang="ur"] .lang-btn-label-en {
+  font-family: var(--font-sans);
+}
+
 body {
   @apply antialiased text-slate-800;
   /* koi element screen se bahar nikle to side-scroll na bane */
@@ -98,12 +183,21 @@ video {
 @keyframes qc-spin { to { transform: rotate(360deg) } }
 @keyframes qc-beat { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.08) } }
 @keyframes qc-fade { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes qc-modal-in { from { opacity: 0; transform: translateY(8px) scale(.96) } to { opacity: 1; transform: translateY(0) scale(1) } }
+@keyframes qc-backdrop-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes qc-row-in { from { opacity: 0; transform: translateY(5px) } to { opacity: 1; transform: translateY(0) } }
 .qc-ring { animation: qc-ring 3.2s ease-out infinite }
 .qc-spin { animation: qc-spin 20s linear infinite }
 .qc-beat { animation: qc-beat 2s ease-in-out infinite }
 .qc-fade { animation: qc-fade .7s ease-out both }
+.qc-modal-in { animation: qc-modal-in 220ms ease-out both }
+.qc-backdrop-in { animation: qc-backdrop-in 180ms ease-out both }
+.qc-row-in { animation: qc-row-in 220ms ease-out both }
+.motion-safe\:qc-modal-in { animation: qc-modal-in 220ms ease-out both }
+.motion-safe\:qc-backdrop-in { animation: qc-backdrop-in 180ms ease-out both }
+.motion-safe\:qc-row-in { animation: qc-row-in 220ms ease-out both }
 @media (prefers-reduced-motion: reduce) {
-  .qc-ring, .qc-spin, .qc-beat, .qc-fade { animation: none }
+  .qc-ring, .qc-spin, .qc-beat, .qc-fade, .motion-safe\:qc-modal-in, .motion-safe\:qc-backdrop-in, .motion-safe\:qc-row-in { animation: none }
   html { scroll-behavior: auto }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -14,7 +14,7 @@ export default function Faq() {
   const questions = t(`faq.groups.${tab}`, { returnObjects: true })
 
   return (
-    <section id="faq" className="bg-white py-16 md:py-24">
+    <section id="faq" className="bg-white py-16 md:py-10">
       {/* Width ko barha kar 'max-w-[1100px]' kar diya hai */}
       <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8">
         
