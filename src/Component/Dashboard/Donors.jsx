@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   PageTitle, Card, CardTitle, SearchBox, FilterSelect, FilterBar,
   ShowingCount, ActionButton, DataTable, Modal, downloadCSV,
@@ -44,6 +45,7 @@ const fieldInput =
 const fieldLabel = 'block text-[14px] font-medium text-[#5A4030] mb-1.5';
 
 export default function Donors() {
+  const { t } = useTranslation('dashboard')
   const [donors, setDonors] = useState(initialDonors);
   const [search, setSearch] = useState('');
   const [type, setType] = useState('All');
@@ -73,8 +75,8 @@ export default function Donors() {
     const name = form.name.trim();
     const amount = form.total === '' ? 0 : Number(form.total);
 
-    if (!name) return setError('Please enter the donor name.');
-    if (Number.isNaN(amount) || amount < 0) return setError('Total donations must be 0 or more.');
+    if (!name) return setError('donorNameRequired');
+    if (Number.isNaN(amount) || amount < 0) return setError('donorAmountInvalid');
 
     const nextNumber = Math.max(...donors.map((d) => parseInt(d.id.split('-')[1], 10)), 0) + 1;
 
@@ -128,20 +130,20 @@ export default function Donors() {
         <form onSubmit={handleAddDonor} noValidate>
           <div className="space-y-4">
             <div>
-              <label htmlFor="donor-name" className={fieldLabel}>Donor Name</label>
+              <label htmlFor="donor-name" className={fieldLabel}>{t('labels.Donor Name')}</label>
               <input
                 id="donor-name"
                 type="text"
                 autoFocus
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Donor Name"
+                placeholder={t('labels.Donor Name')}
                 className={fieldInput}
               />
             </div>
 
             <div>
-              <label htmlFor="donor-type" className={fieldLabel}>Type</label>
+              <label htmlFor="donor-type" className={fieldLabel}>{t('labels.Type')}</label>
               <div className="relative">
                 <select
                   id="donor-type"
@@ -149,8 +151,8 @@ export default function Donors() {
                   onChange={(e) => setForm({ ...form, type: e.target.value })}
                   className={`${fieldInput} appearance-none pr-10 cursor-pointer`}
                 >
-                  <option value="Individual">Individual</option>
-                  <option value="Corporate">Corporate</option>
+                  <option value="Individual">{t('values.Individual')}</option>
+                  <option value="Corporate">{t('values.Corporate')}</option>
                 </select>
                 <ChevronDown
                   size={18}
@@ -160,7 +162,7 @@ export default function Donors() {
             </div>
 
             <div>
-              <label htmlFor="donor-total" className={fieldLabel}>Total Donations (QAR)</label>
+              <label htmlFor="donor-total" className={fieldLabel}>{t('labels.Total Donations (QAR)')}</label>
               <input
                 id="donor-total"
                 type="number"
@@ -173,7 +175,7 @@ export default function Donors() {
             </div>
           </div>
 
-          {error && <p className="mt-3 text-[14px] text-red-600">{error}</p>}
+          {error && <p className="mt-3 text-[14px] text-red-600">{t(`messages.${error}`)}</p>}
 
           <div className="flex justify-end gap-3 mt-6">
             <button
@@ -181,7 +183,7 @@ export default function Donors() {
               onClick={closeModal}
               className="h-11 px-5 text-[15px] font-medium text-[#762F35] bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#762F35]/40"
             >
-              Cancel
+              {t('labels.Cancel')}
             </button>
             <ActionButton type="submit" color="maroon">Add Donor</ActionButton>
           </div>

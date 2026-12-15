@@ -2,19 +2,21 @@ import { Link } from 'react-router-dom'
 import { FiCreditCard } from 'react-icons/fi'
 import { LuLandmark, LuQrCode, LuWallet } from 'react-icons/lu'
 import SectionHeading from './SectionHeading'
+import { useTranslation } from 'react-i18next'
 
 // 1. SAHI (VALID) URL YAHAN HAI
 // Agar aap apni local image use karna chahte hain toh isko aise likhein: const BG_IMAGE = '/images/donor/donation-bg.jpg'
 const BG_IMAGE = 'https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop'
 
 const methods = [
-  { key: 'card', icon: FiCreditCard, title: 'Credit Card', text: 'Make fast and secure payments using your credit card online.' },
-  { key: 'bank', icon: LuLandmark, title: 'Bank Transfer', text: 'Easily transfer funds directly from your trusted bank account.' },
-  { key: 'qr', icon: LuQrCode, title: 'QR Code', text: 'Quickly scan a QR code to complete safe payments.' },
-  { key: 'wallet', icon: LuWallet, title: 'Digital Wallet', text: 'Pay conveniently with PayPal, Apple Pay, or Google Pay services.' },
+  { key: 'card', icon: FiCreditCard },
+  { key: 'bank', icon: LuLandmark },
+  { key: 'qr', icon: LuQrCode },
+  { key: 'wallet', icon: LuWallet },
 ]
 
 export default function PaymentMethods() {
+  const { t } = useTranslation()
   return (
     <section className="relative isolate overflow-hidden py-16 md:py-20 bg-[#a82552]">
       
@@ -33,13 +35,13 @@ export default function PaymentMethods() {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-wide">
-            Choose a Payment Method
+            {t('donor.payments.title')}
           </h2>
         </div>
 
         {/* Cards Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {methods.map(({ key, icon: Icon, title, text }, i) => (
+          {methods.map(({ key, icon: Icon }, i) => (
             <div key={key} data-aos="fade-up" data-aos-delay={i * 100}>
               
               {/* Card Design */}
@@ -47,10 +49,10 @@ export default function PaymentMethods() {
                 
                 <Icon size={36} className="text-[#a82552] transition-transform duration-300 group-hover:scale-110" />
                 
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-slate-900">{t(`donor.payments.methods.${key}.title`)}</h3>
                 
                 <p className="mt-3 text-sm leading-relaxed text-slate-500">
-                  {text}
+                  {t(`donor.payments.methods.${key}.description`)}
                 </p>
                 
                 <div className="mt-auto pt-6 w-full flex justify-center">
@@ -58,7 +60,7 @@ export default function PaymentMethods() {
                     to={`/donate?method=${key}`}
                     className="inline-block rounded-md bg-[#a82552] px-8 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#8b1538]"
                   >
-                    Donate
+                    {t('nav.donate')}
                   </Link>
                 </div>
 

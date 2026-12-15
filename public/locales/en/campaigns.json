@@ -1,0 +1,45 @@
+{
+  "hero": {
+    "title": "Start Your Charity Campaign",
+    "description": "Share your story, raise awareness, and inspire people to make a difference through collective support."
+  },
+  "steps": {
+    "title": "How It Works",
+    "choose": { "title": "Choose a Campaign", "description": "Browse through various causes and select the campaign you'd like to support. Every campaign is transparent with clear goals." },
+    "donate": { "title": "Make a Donation", "description": "Contribute securely through our platform. Even the smallest amount can bring life-changing impact to someone in need." },
+    "impact": { "title": "See the Impact", "description": "Track the progress of campaigns you supported and witness the real change your contribution has created." }
+  },
+  "cause": {
+    "title": "About Our Cause",
+    "imageAlt": "Children smiling",
+    "paragraphOne": "We are committed to making a difference by supporting vulnerable communities through education, healthcare, and emergency relief. Every campaign is designed to bring real change to those who need it most.",
+    "paragraphTwo": "With your support, we've impacted thousands of lives, built schools, provided medical aid, and delivered relief during natural disasters. Together, we can continue to spread hope and kindness."
+  },
+  "active": {
+    "title": "Active Campaigns",
+    "goal": "Goal: {{amount}}",
+    "raised": "Raised: {{amount}}",
+    "funded": "{{percent}}% funded",
+    "items": {
+      "medical": { "title": "Medical Aid for Children", "tag": "Health", "description": "Providing medical assistance to underprivileged children in rural areas." },
+      "education": { "title": "Education for All", "tag": "Education", "description": "Building schools and providing educational materials for children in need." },
+      "flood": { "title": "Flood Relief Fund", "tag": "Relief", "description": "Helping communities affected by recent floods with essential supplies and rebuilding efforts." },
+      "water": { "title": "Clean Water for Villages", "tag": "Water", "description": "Installing clean water wells and filtration systems for villages without safe drinking water." },
+      "food": { "title": "Food Aid for Families", "tag": "Food", "description": "Delivering monthly food packages to families struggling to meet their basic needs." },
+      "orphans": { "title": "Orphan Care Program", "tag": "Care", "description": "Providing shelter, education and healthcare to orphans so they can build a better future." }
+    }
+  },
+  "testimonials": {
+    "title": "What People Say",
+    "people": [
+      { "role": "Donor", "quote": "Supporting campaigns here has been an amazing experience. I can actually see the change my donation makes." },
+      { "role": "Volunteer", "quote": "Being a volunteer taught me the value of community support. This platform has transformed countless lives." },
+      { "role": "Beneficiary", "quote": "Thanks to the donors, my village received clean water. This has truly changed our daily lives for the better." }
+    ]
+  },
+  "cta": {
+    "title": "Be Part of the Change Today",
+    "description": "Your contribution can bring hope to communities in need. Start supporting a campaign now and help us create a better tomorrow.",
+    "contact": "Contact Us to Donate"
+  }
+}

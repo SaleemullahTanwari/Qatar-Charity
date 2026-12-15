@@ -1,28 +1,26 @@
 import { Link } from 'react-router-dom';
 import { RefreshCcw, Globe, Shield, Lock, Heart, ArrowRight, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const WhyChooseUs = () => {
+  const { t } = useTranslation()
   // Data for the 4 cards
   const features = [
     {
       icon: <RefreshCcw size={28} className="text-[#9D2855]" />,
-      title: "Transparency",
-      description: "Powered by blockchain and real-time tracking for every donation."
+      key: "transparency"
     },
     {
       icon: <Globe size={28} className="text-[#9D2855]" />,
-      title: "Sandi Integration",
-      description: "Ensures no duplication of donations and campaign validation."
+      key: "sandi"
     },
     {
       icon: <Shield size={28} className="text-[#9D2855]" />,
-      title: "Compliance",
-      description: "Fully regulated under RACA guidelines for safe giving."
+      key: "compliance"
     },
     {
       icon: <Lock size={28} className="text-[#9D2855]" />,
-      title: "Security",
-      description: "Advanced SSL encryption, AML monitoring & fraud detection."
+      key: "security"
     }
   ];
 
@@ -36,18 +34,17 @@ const WhyChooseUs = () => {
         {/* Small Badge */}
         <div className="inline-flex items-center gap-2 bg-pink-100/60 text-[#9D2855] px-4 py-1.5 rounded-full text-sm font-medium mb-6">
           <ShieldCheck size={16} />
-          <span>Trust & Transparency</span>
+          <span>{t('donor.why.badge')}</span>
         </div>
 
         {/* Main Heading */}
         <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
-          Why Choose <span className="text-[#9D2855]">Us?</span>
+          {t('donor.why.titleLead')} <span className="text-[#9D2855]">{t('donor.why.titleHighlight')}</span>
         </h2>
 
         {/* Subheading */}
         <p className="text-slate-500 text-base md:text-lg leading-relaxed px-4">
-          We are committed to building trust by ensuring transparency, compliance, and security in every 
-          step of the donation process.
+          {t('donor.why.description')}
         </p>
       </div>
 
@@ -65,12 +62,12 @@ const WhyChooseUs = () => {
             
             {/* Card Title */}
             <h3 className="text-xl font-bold text-slate-900 mb-3">
-              {feature.title}
+              {t(`donor.why.features.${feature.key}.title`)}
             </h3>
             
             {/* Card Description */}
             <p className="text-slate-500 text-sm leading-relaxed">
-              {feature.description}
+              {t(`donor.why.features.${feature.key}.description`)}
             </p>
           </div>
         ))}
@@ -86,18 +83,18 @@ const WhyChooseUs = () => {
           </div>
           <div>
             <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-1">
-              Ready to Make a Difference?
+              {t('donor.why.ctaTitle')}
             </h3>
             <p className="text-slate-500 text-sm md:text-base">
-              Your donation can change lives today.
+              {t('donor.why.ctaDescription')}
             </p>
           </div>
         </div>
 
         {/* Right Side: Button */}
         <Link to="/contact?topic=donation" className="bg-[#9D2855] hover:bg-[#822044] text-white font-semibold py-3 px-8 rounded-full flex items-center gap-2 transition-colors duration-300 w-full md:w-auto justify-center">
-          Donate Now
-          <ArrowRight size={18} />
+          {t('nav.donate')}
+          <ArrowRight size={18} className="rtl:rotate-180" />
         </Link>
       </div>
 

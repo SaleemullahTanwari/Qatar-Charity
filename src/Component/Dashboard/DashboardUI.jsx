@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, ChevronDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 // ---------- helpers ----------
 export const withAll = (values) => ['All', ...new Set(values)];
+const useDashboardText = () => {
+  const { t } = useTranslation('dashboard');
+  return (value) => typeof value === 'string' ? t(`labels.${value}`, value) : value;
+};
 
 export const matchesSearch = (row, fields, query) => {
   const q = query.trim().toLowerCase();
@@ -12,9 +17,10 @@ export const matchesSearch = (row, fields, query) => {
 
 // ---------- layout pieces ----------
 export function PageTitle({ children }) {
+  const text = useDashboardText();
   return (
     <h2 className="mb-5 text-2xl font-bold leading-tight tracking-tight text-[#5A4030] sm:mb-6 sm:text-[28px]">
-      {children}
+      {text(children)}
     </h2>
   );
 }
@@ -28,17 +34,19 @@ export function Card({ children, className = '' }) {
 }
 
 export function CardTitle({ children, className = 'mb-6' }) {
+  const text = useDashboardText();
   return (
     <h3 className={`text-lg font-semibold leading-snug text-[#5A4030] sm:text-xl ${className}`}>
-      {children}
+      {text(children)}
     </h3>
   );
 }
 
 export function StatCard({ label, value }) {
+  const text = useDashboardText();
   return (
     <div className="min-w-0 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5">
-      <p className="mb-1 text-sm text-slate-600">{label}</p>
+      <p className="mb-1 text-sm text-slate-600">{text(label)}</p>
       <p className="break-words text-2xl font-bold leading-tight text-[#762F35]">{value}</p>
     </div>
   );
@@ -46,40 +54,44 @@ export function StatCard({ label, value }) {
 
 // ---------- filters ----------
 export function SearchBox({ value, onChange, placeholder = 'Search...' }) {
+  const { t } = useTranslation('dashboard');
+
   return (
     <div className="relative w-full sm:max-w-[340px] sm:flex-1 md:flex-none">
       <Search
         size={18}
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
+        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 rtl:left-auto rtl:right-3.5"
       />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full bg-white border border-gray-200 h-11 rounded-lg pl-10 pr-4 text-[15px] text-[#19334F] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20"
+        placeholder={t(`placeholders.${placeholder}`, placeholder)}
+        className="w-full bg-white border border-gray-200 h-11 rounded-lg pl-10 pr-4 text-[15px] text-[#19334F] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-4 rtl:pr-10"
       />
     </div>
   );
 }
 
 export function FilterSelect({ label, value, onChange, options }) {
+  const { t } = useTranslation('dashboard');
+
   return (
     <div className="relative w-full md:w-[220px]">
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none w-full bg-white border border-gray-200 h-11 rounded-lg pl-4 pr-10 text-[15px] text-[#19334F] focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 cursor-pointer"
+        className="appearance-none w-full bg-white border border-gray-200 h-11 rounded-lg pl-4 pr-10 text-[15px] text-[#19334F] focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 cursor-pointer rtl:pl-10 rtl:pr-4"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>
-            {label}: {opt}
+            {t(`filters.${label}`, label)}: {t(`values.${opt}`, t(`labels.${opt}`, opt))}
           </option>
         ))}
       </select>
       <ChevronDown
         size={18}
-        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#19334F]"
+        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#19334F] rtl:right-auto rtl:left-3.5"
       />
     </div>
   );
@@ -90,9 +102,11 @@ export function FilterBar({ children }) {
 }
 
 export function ShowingCount({ shown, total, className = 'xl:ml-4' }) {
+  const { t } = useTranslation('dashboard');
+
   return (
     <p className={`text-sm text-slate-500 sm:text-[15px] ${className}`}>
-      Showing {shown} of {total}
+      {t('common.showingCount', { shown, total })}
     </p>
   );
 }
@@ -107,13 +121,14 @@ const buttonColors = {
 };
 
 export function ActionButton({ color = 'maroon', children, onClick, className = '', type = 'button' }) {
+  const text = useDashboardText();
   return (
     <button
       type={type}
       onClick={onClick}
       className={`${buttonColors[color]} inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium leading-snug text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#762F35]/60 sm:px-5 sm:text-[15px] ${className}`}
     >
-      {children}
+      {text(children)}
     </button>
   );
 }
@@ -127,6 +142,8 @@ export function DataTable({
   onRowClick,
   textClass = 'text-[#19334F]',
 }) {
+  const { t } = useTranslation('dashboard');
+
   return (
     <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-slate-100">
       <table className="w-full min-w-[800px] border-collapse">
@@ -137,7 +154,7 @@ export function DataTable({
                 key={col.key}
                 className="whitespace-nowrap px-4 py-3 text-center text-sm font-semibold sm:px-6 sm:py-4 sm:text-[15px]"
               >
-                {col.label}
+                {t(`labels.${col.label}`, col.label)}
               </th>
             ))}
           </tr>
@@ -169,7 +186,7 @@ export function DataTable({
               >
                 {columns.map((col) => (
                   <td key={col.key} className="whitespace-nowrap px-4 py-3 text-sm sm:px-6 sm:py-3.5 sm:text-[15px]">
-                    {row[col.key]}
+                    {t(`values.${row[col.key]}`, row[col.key])}
                   </td>
                 ))}
               </tr>
@@ -182,7 +199,7 @@ export function DataTable({
                 colSpan={columns.length}
                 className="border-b border-slate-200 py-10 text-center text-slate-500"
               >
-                No records found.
+                {t('common.noRecords')}
               </td>
             </tr>
           )}
@@ -195,6 +212,7 @@ export function DataTable({
 
 // ---------- modal (popup) ----------
 export function Modal({ open, onClose, title, children }) {
+  const text = useDashboardText();
   const [visible, setVisible] = useState(false);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -232,7 +250,7 @@ export function Modal({ open, onClose, title, children }) {
           visible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-3'
         }`}
       >
-        <h3 className="text-[20px] font-semibold text-[#5A4030] mb-5">{title}</h3>
+        <h3 className="text-[20px] font-semibold text-[#5A4030] mb-5">{text(title)}</h3>
         {children}
       </div>
     </div>,

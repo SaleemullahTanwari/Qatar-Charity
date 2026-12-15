@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function JoinCta() {
+  const { t } = useTranslation("about");
+
   return (
     <section className="relative isolate flex section min-h-[480px] w-full items-center justify-center overflow-hidden px-5 text-center text-white sm:min-h-[560px]">
       {/* Fixed background image */}
@@ -13,19 +16,19 @@ export default function JoinCta() {
 
       <div className="wrap max-w-4xl">
         <h2 data-aos="fade-up" className="text-3xl font-extrabold leading-tight drop-shadow-lg min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
-          Join us in making donations
+          {t("cta.titleLine1")}
           <br />
-          transparent and impactful
+          {t("cta.titleLine2")}
         </h2>
         <p data-aos="fade-up" data-aos-delay="100" className="mt-6 text-base sm:text-xl">
-          Be part of a trusted system backed by <b>RACA</b> & integrated with <b>Sandi</b>
+          {t("cta.description", { raca: "RACA", sandi: "Sandi" })}
         </p>
         <div data-aos="fade-up" data-aos-delay="200" className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link to="/donate" className="w-full min-w-[210px] sm:w-auto rounded-lg bg-white px-8 py-3.5 font-semibold text-[#8b1538] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
-            Donate Now
+            {t("cta.donate")}
           </Link>
           <Link to="/contact" className="w-full min-w-[210px] sm:w-auto rounded-lg border border-white px-8 py-3.5 font-semibold transition hover:bg-white hover:text-[#8b1538]">
-            Register as Charity
+            {t("cta.register")}
           </Link>
         </div>
       </div>

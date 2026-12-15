@@ -65,6 +65,19 @@ html {
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
+
+html[dir="rtl"] {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+
 body {
   @apply antialiased text-slate-800;
   /* koi element screen se bahar nikle to side-scroll na bane */

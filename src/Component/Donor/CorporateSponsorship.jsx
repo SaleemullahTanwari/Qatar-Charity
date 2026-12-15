@@ -1,23 +1,22 @@
 import { Link } from 'react-router-dom';
 import { Megaphone, TrendingUp, Building2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const CorporateSponsorship = () => {
   // Cards ka data
+  const { t } = useTranslation()
   const cards = [
     {
       icon: <Megaphone size={28} className="text-[#9D2855]" />,
-      title: "Sponsorship Opportunities",
-      text: "Choose from tailored sponsorship packages that align with your company’s CSR goals while supporting life-changing community initiatives."
+      key: "sponsorship"
     },
     {
       icon: <TrendingUp size={28} className="text-[#9D2855]" />,
-      title: "Verified Impact Reports",
-      text: "Access transparent, data-driven reports that show the direct results of your contributions, ensuring accountability and trust."
+      key: "reports"
     },
     {
       icon: <Building2 size={28} className="text-[#9D2855]" />,
-      title: "Branding Visibility",
-      text: "Showcase your impact with recognition opportunities such as “Your company helped build 10 schools” and highlight your role in creating change."
+      key: "branding"
     }
   ];
 
@@ -29,11 +28,10 @@ const CorporateSponsorship = () => {
         {/* --- Top Heading Section --- */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold text-[#1E293B] mb-6 tracking-tight">
-            Corporate Sponsorship
+            {t('donor.sponsorship.title')}
           </h2>
           <p className="text-slate-500 text-base md:text-lg leading-relaxed px-2">
-            Partner with us to create long-lasting social impact. Our corporate sponsorship program 
-            provides verified reports, branding visibility, and impactful opportunities for companies to give back.
+            {t('donor.sponsorship.description')}
           </p>
         </div>
 
@@ -51,12 +49,12 @@ const CorporateSponsorship = () => {
               
               {/* Title */}
               <h3 className="text-xl md:text-2xl font-bold text-[#1E293B] mb-4">
-                {card.title}
+                {t(`donor.sponsorship.cards.${card.key}.title`)}
               </h3>
               
               {/* Description */}
               <p className="text-slate-500 text-base leading-relaxed">
-                {card.text}
+                {t(`donor.sponsorship.cards.${card.key}.description`)}
               </p>
             </div>
           ))}
@@ -64,7 +62,7 @@ const CorporateSponsorship = () => {
 
         {/* --- Bottom Button --- */}
         <Link to="/contact?topic=partnership" className="inline-flex items-center justify-center rounded-full bg-[#9D2855] px-8 py-3 text-lg font-medium text-white shadow-md transition-colors duration-300 hover:bg-[#822044] hover:shadow-lg md:px-10">
-          Become a Corporate Partner
+          {t('donor.sponsorship.button')}
         </Link>
 
       </div>

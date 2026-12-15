@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   PageTitle, Card, CardTitle, SearchBox, FilterSelect, FilterBar, ShowingCount,
 } from './DashboardUI';
@@ -14,6 +15,7 @@ const inputClass =
 const labelClass = 'block text-[14px] font-medium text-[#4A3A31] mb-1.5';
 
 export default function Settings() {
+  const { t } = useTranslation('dashboard')
   const [search, setSearch] = useState('');
   const [section, setSection] = useState('All');
 
@@ -37,24 +39,24 @@ export default function Settings() {
 
   const savePassword = () => {
     if (!passwords.current || !passwords.next) {
-      setPasswordMsg('Please fill in all password fields.');
+      setPasswordMsg('passwordRequired');
     } else if (passwords.next !== passwords.confirm) {
-      setPasswordMsg('New password and confirmation do not match.');
+      setPasswordMsg('passwordMismatch');
     } else {
-      setPasswordMsg('Password updated.');
+      setPasswordMsg('passwordUpdated');
       setPasswords({ current: '', next: '', confirm: '' });
     }
   };
 
   const prefRows = [
-    { key: 'dark', label: 'Enable Dark Mode' },
-    { key: 'email', label: 'Email Notifications' },
-    { key: 'sms', label: 'SMS Alerts' },
+    { key: 'dark', label: 'darkMode' },
+    { key: 'email', label: 'emailNotifications' },
+    { key: 'sms', label: 'smsAlerts' },
   ];
 
   return (
     <div className="w-full pb-10">
-      <PageTitle>Settings</PageTitle>
+      <PageTitle>{t('labels.Settings')}</PageTitle>
 
       <div className="mb-5">
         <FilterBar>
@@ -77,29 +79,29 @@ export default function Settings() {
         {/* PROFILE */}
         {show('Profile') && (
           <Card>
-            <CardTitle className="mb-4">Profile Settings</CardTitle>
+            <CardTitle className="mb-4">{t('labels.Profile Settings')}</CardTitle>
             <div className="space-y-4">
               <div>
-                <label className={labelClass}>Full Name</label>
-                <input type="text" placeholder="Enter your full name" value={profile.name}
+                <label className={labelClass}>{t('labels.Full Name')}</label>
+                <input type="text" placeholder={t('placeholders.Enter your full name')} value={profile.name}
                   onChange={(e) => setProfile({ ...profile, name: e.target.value })} className={inputClass} />
               </div>
               <div>
-                <label className={labelClass}>Email</label>
-                <input type="email" placeholder="Enter your email" value={profile.email}
+                <label className={labelClass}>{t('labels.Email')}</label>
+                <input type="email" placeholder={t('placeholders.Enter your email')} value={profile.email}
                   onChange={(e) => setProfile({ ...profile, email: e.target.value })} className={inputClass} />
               </div>
               <div>
-                <label className={labelClass}>Phone</label>
+                <label className={labelClass}>{t('labels.Phone')}</label>
                 <input type="text" placeholder="+974 1234 5678" value={profile.phone}
                   onChange={(e) => setProfile({ ...profile, phone: e.target.value })} className={inputClass} />
               </div>
               <div className="flex items-center gap-4">
-                <button type="button" onClick={() => setProfileMsg('Changes saved.')}
+                <button type="button" onClick={() => setProfileMsg('saved')}
                   className="bg-[#4A3226] hover:bg-[#3a281e] text-white text-[15px] font-medium h-11 px-5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#762F35]/60">
-                  Save Changes
+                  {t('labels.Save Changes')}
                 </button>
-                {profileMsg && <span className="text-[14px] text-green-700">{profileMsg}</span>}
+                {profileMsg && <span className="text-[14px] text-green-700">{t(`messages.${profileMsg}`)}</span>}
               </div>
             </div>
           </Card>
@@ -108,31 +110,31 @@ export default function Settings() {
         {/* SECURITY */}
         {show('Security') && (
           <Card>
-            <CardTitle className="mb-4">Security Settings</CardTitle>
+            <CardTitle className="mb-4">{t('labels.Security Settings')}</CardTitle>
             <div className="space-y-4">
               <div>
-                <label className={labelClass}>Current Password</label>
-                <input type="password" placeholder="Enter current password" value={passwords.current}
+                <label className={labelClass}>{t('labels.Current Password')}</label>
+                <input type="password" placeholder={t('placeholders.Enter current password')} value={passwords.current}
                   onChange={(e) => setPasswords({ ...passwords, current: e.target.value })} className={inputClass} />
               </div>
               <div>
-                <label className={labelClass}>New Password</label>
-                <input type="password" placeholder="Enter new password" value={passwords.next}
+                <label className={labelClass}>{t('labels.New Password')}</label>
+                <input type="password" placeholder={t('placeholders.Enter new password')} value={passwords.next}
                   onChange={(e) => setPasswords({ ...passwords, next: e.target.value })} className={inputClass} />
               </div>
               <div>
-                <label className={labelClass}>Confirm New Password</label>
-                <input type="password" placeholder="Confirm new password" value={passwords.confirm}
+                <label className={labelClass}>{t('labels.Confirm New Password')}</label>
+                <input type="password" placeholder={t('placeholders.Confirm new password')} value={passwords.confirm}
                   onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })} className={inputClass} />
               </div>
               <div className="flex items-center gap-4">
                 <button type="button" onClick={savePassword}
                   className="bg-[#1F5CFF] hover:bg-[#1749CC] text-white text-[15px] font-medium h-11 px-5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#762F35]/60">
-                  Update Password
+                  {t('labels.Update Password')}
                 </button>
                 {passwordMsg && (
-                  <span className={`text-[14px] ${passwordMsg === 'Password updated.' ? 'text-green-700' : 'text-red-600'}`}>
-                    {passwordMsg}
+                  <span className={`text-[14px] ${passwordMsg === 'passwordUpdated' ? 'text-green-700' : 'text-red-600'}`}>
+                    {t(`messages.${passwordMsg}`)}
                   </span>
                 )}
               </div>
@@ -143,11 +145,11 @@ export default function Settings() {
         {/* PREFERENCES */}
         {show('Preferences') && (
           <Card>
-            <CardTitle className="mb-4">Preferences</CardTitle>
+            <CardTitle className="mb-4">{t('labels.Preferences')}</CardTitle>
             <div className="space-y-4">
               {prefRows.map((p) => (
                 <label key={p.key} className="flex items-center justify-between text-[15px] text-[#4A3A31] cursor-pointer">
-                  {p.label}
+                  {t(`preferences.${p.label}`)}
                   <input
                     type="checkbox"
                     checked={prefs[p.key]}
@@ -162,7 +164,7 @@ export default function Settings() {
 
         {visible.length === 0 && (
           <Card>
-            <p className="text-center text-slate-500 text-[18px]">No settings found.</p>
+            <p className="text-center text-slate-500 text-[18px]">{t('messages.noSettings')}</p>
           </Card>
         )}
       </div>

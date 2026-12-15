@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   PageTitle, Card, CardTitle, StatCard, SearchBox, FilterSelect, FilterBar,
   ShowingCount, ActionButton, DataTable, withAll, matchesSearch,
@@ -19,9 +20,9 @@ const columns = [
 ];
 
 const alerts = [
-  { type: 'danger', text: 'Unusual spike in donations detected for Relief Packages.' },
-  { type: 'warning', text: 'Multiple failed card payments from one donor account in the last hour.' },
-  { type: 'warning', text: 'Beneficiary BNF-003 matches an existing record in Sandi (possible duplicate).' },
+  { type: 'danger', key: 'donationSpike' },
+  { type: 'warning', key: 'failedPayments' },
+  { type: 'warning', key: 'possibleDuplicate' },
 ];
 
 const alertStyles = {
@@ -30,6 +31,7 @@ const alertStyles = {
 };
 
 export default function Authority() {
+  const { t } = useTranslation('dashboard')
   const [campaigns, setCampaigns] = useState(initialCampaigns);
   const [selected, setSelected] = useState([]);
   const [search, setSearch] = useState('');
@@ -103,10 +105,10 @@ export default function Authority() {
         <div className="flex flex-col gap-3">
           {alerts.map((alert) => (
             <div
-              key={alert.text}
+              key={alert.key}
               className={`rounded-lg px-4 py-3 text-[15px] ${alertStyles[alert.type]}`}
             >
-              {alert.text}
+              {t(`authority.alerts.${alert.key}`)}
             </div>
           ))}
         </div>

@@ -1,0 +1,196 @@
+{
+  "brand": "Qatar Charity",
+  "siteDescription": "Qatar Charity: a secure, transparent donation platform backed by RACA and integrated with Sandi.",
+  "pageTitles": {
+    "home": "Home",
+    "campaigns": "Campaigns",
+    "about": "About Us",
+    "donor": "Donor",
+    "contact": "Contact",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "dashboard": "Dashboard",
+    "notFound": "Page Not Found"
+  },
+  "nav": {
+    "home": "Home",
+    "campaigns": "Campaigns",
+    "about": "About",
+    "donor": "Donor",
+    "contact": "Contact",
+    "login": "Log in",
+    "donate": "Donate Now",
+    "dashboard": "Dashboard",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "language": {
+    "change": "Change language",
+    "englishShort": "EN",
+    "urduShort": "اردو"
+  },
+  "footer": {
+    "description": "Connecting generosity with need through transparency and technology. Making charitable giving more impactful in Qatar and beyond.",
+    "quickLinks": "Quick Links",
+    "resources": "Resources",
+    "contactUs": "Contact Us",
+    "doha": "Doha, Qatar",
+    "address": "West Bay, Diplomatic Area",
+    "newsletterTitle": "Stay Updated with Our Initiatives",
+    "newsletterDescription": "Subscribe to our newsletter to receive updates on our campaigns, impact stories, and ways to help.",
+    "emailPlaceholder": "Your email address",
+    "emailLabel": "Email address",
+    "subscribe": "Subscribe",
+    "copyright": "© 2026 Qatar Charity Platform. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Policy",
+    "links": {
+      "home": "Home",
+      "aboutUs": "About Us",
+      "campaigns": "Our Campaigns",
+      "donor": "Donor",
+      "contact": "Contact"
+    },
+    "resourcesList": {
+      "faq": "FAQ",
+      "blog": "Blog & News",
+      "documentation": "Documentation",
+      "support": "Support Center",
+      "community": "Community"
+    }
+  },
+  "auth": {
+    "loginTitle": "Join The Movement",
+    "signupTitle": "Create Hope Today",
+    "email": "Email Address",
+    "emailPlaceholder": "Enter your email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "forgotPassword": "Forgot Password?",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm your password"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to Home"
+  },
+  "donor": {
+    "hero": {
+      "slides": [
+        {
+          "badge": "Making a Difference",
+          "title": "Kindness Creates Change",
+          "description": "Every contribution supports education and healthcare, helping communities build a brighter future."
+        },
+        {
+          "badge": "Transparent Giving",
+          "title": "Every Donation Counts",
+          "description": "Track every contribution from donor to beneficiary with complete transparency and trust."
+        },
+        {
+          "badge": "Together We Rise",
+          "title": "Hope Starts With You",
+          "description": "Your support brings food, shelter and care to families who need it the most."
+        }
+      ],
+      "slideLabel": "Go to slide {{number}}"
+    },
+    "sponsorship": {
+      "title": "Corporate Sponsorship",
+      "description": "Partner with us to create long-lasting social impact. Our corporate sponsorship program provides verified reports, branding visibility, and impactful opportunities for companies to give back.",
+      "button": "Become a Corporate Partner",
+      "cards": {
+        "sponsorship": {
+          "title": "Sponsorship Opportunities",
+          "description": "Choose from tailored sponsorship packages that align with your company’s CSR goals while supporting life-changing community initiatives."
+        },
+        "reports": {
+          "title": "Verified Impact Reports",
+          "description": "Access transparent, data-driven reports that show the direct results of your contributions, ensuring accountability and trust."
+        },
+        "branding": {
+          "title": "Branding Visibility",
+          "description": "Showcase your impact with recognition opportunities and highlight your role in creating change."
+        }
+      }
+    },
+    "payments": {
+      "title": "Choose a Payment Method",
+      "methods": {
+        "card": {
+          "title": "Credit Card",
+          "description": "Make fast and secure payments using your credit card online."
+        },
+        "bank": {
+          "title": "Bank Transfer",
+          "description": "Easily transfer funds directly from your trusted bank account."
+        },
+        "qr": {
+          "title": "QR Code",
+          "description": "Quickly scan a QR code to complete safe payments."
+        },
+        "wallet": {
+          "title": "Digital Wallet",
+          "description": "Pay conveniently with PayPal, Apple Pay, or Google Pay services."
+        }
+      }
+    },
+    "journey": {
+      "badge": "Transparent Process",
+      "title": "What Happens With Your",
+      "highlight": "Donation?",
+      "description": "Every contribution goes through a carefully managed process to ensure maximum impact and transparency.",
+      "steps": {
+        "donate": { "title": "You Donate", "description": "Your contribution is securely received through our platform." },
+        "allocation": { "title": "Allocation", "description": "Funds are allocated to verified charity campaigns." },
+        "distribution": { "title": "Distribution", "description": "Money is distributed to provide food, shelter, or healthcare." },
+        "impact": { "title": "Impact", "description": "Donors receive updates with photos, stories, and real outcomes." }
+      }
+    },
+    "campaigns": {
+      "title": "Active Campaigns",
+      "raised": "Raised: ${{amount}}",
+      "target": "Target: ${{amount}}",
+      "items": {
+        "education": { "title": "Education for All", "description": "Help underprivileged children get access to quality education." },
+        "water": { "title": "Clean Water Project", "description": "Providing clean and safe drinking water in rural areas." },
+        "medical": { "title": "Medical Aid", "description": "Support critical medical treatments for those in need." },
+        "food": { "title": "Food for Hungry", "description": "Providing nutritious meals to families facing food insecurity." },
+        "shelter": { "title": "Shelter for Homeless", "description": "Building safe shelters and homes for the homeless community." },
+        "disaster": { "title": "Disaster Relief", "description": "Emergency response and relief for natural disaster victims." }
+      }
+    },
+    "impact": {
+      "badge": "See Our Impact",
+      "title": "Witness the Difference",
+      "description": "Watch these videos to see how your donations transform lives and communities.",
+      "watchOn": "Watch on",
+      "videos": {
+        "videoOne": { "title": "Community members work together", "channel": "Community Stories" },
+        "videoTwo": { "title": "Impact video unavailable", "channel": "Video currently unavailable" },
+        "videoThree": { "title": "A story of community impact", "channel": "Qatar Charity" }
+      }
+    },
+    "why": {
+      "badge": "Trust & Transparency",
+      "titleLead": "Why Choose",
+      "titleHighlight": "Us?",
+      "description": "We are committed to building trust by ensuring transparency, compliance, and security in every step of the donation process.",
+      "ctaTitle": "Ready to Make a Difference?",
+      "ctaDescription": "Your donation can change lives today.",
+      "features": {
+        "transparency": { "title": "Transparency", "description": "Powered by blockchain and real-time tracking for every donation." },
+        "sandi": { "title": "Sandi Integration", "description": "Ensures no duplication of donations and campaign validation." },
+        "compliance": { "title": "Compliance", "description": "Fully regulated under RACA guidelines for safe giving." },
+        "security": { "title": "Security", "description": "Advanced SSL encryption, AML monitoring & fraud detection." }
+      }
+    }
+  }
+}

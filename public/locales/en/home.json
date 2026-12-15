@@ -1,0 +1,207 @@
+{
+  "hero": {
+    "slides": [
+      {
+        "badge": "RACA Approved Platform",
+        "title": "Make a Difference in Qatar",
+        "description": "Join thousands of donors helping communities across Qatar through verified, RACA-approved charities."
+      },
+      {
+        "badge": "Transparent Donations",
+        "title": "Confidence in every contribution",
+        "description": "Every donation is tracked and verified. Complete transparency in real-time reporting and RACA oversight."
+      },
+      {
+        "badge": "Making A Difference",
+        "title": "Together we can change lives",
+        "description": "Your generosity brings hope, support and better opportunities to communities in need."
+      }
+    ],
+    "features": ["Integrated with Sandi", "Blockchain Transparency", "Real-time Tracking"],
+    "viewCampaigns": "View Campaigns",
+    "consultation": "Consultation",
+    "imageAlt": "Charity and donation",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {{number}}"
+  },
+  "campaigns": {
+    "badge": "Verified Campaigns",
+    "title": "Make a Difference Today",
+    "description": "Support RACA-approved campaigns from trusted charities in Qatar. All campaigns are integrated with Sandi for transparent impact.",
+    "funded": "{{percent}}% funded",
+    "raised": "Raised",
+    "goal": "Goal: QAR {{amount}}",
+    "donate": "Donate Now",
+    "sandiNote": "Integrated with Sandi to prevent duplication",
+    "viewAll": "View All Campaigns",
+    "approvalNote": "All campaigns are RACA-approved and Sandi-integrated",
+    "items": [
+      {
+        "charity": "Qatar Red Crescent",
+        "title": "Medical Support for Families",
+        "description": "Provide essential medical care and medication for low-income families across Qatar",
+        "tag": "Health"
+      },
+      {
+        "charity": "Education Above All",
+        "title": "Digital Learning for Students",
+        "description": "Supply tablets and internet access for students in need to continue their education",
+        "tag": "Education"
+      },
+      {
+        "charity": "Qatar Charity",
+        "title": "Winter Aid Package Distribution",
+        "description": "Provide warm clothing, blankets and heating equipment for families during winter months",
+        "tag": "Relief"
+      }
+    ]
+  },
+  "process": {
+    "badge": "Transparent Process",
+    "title": "How Your Donation Makes an Impact",
+    "description": "Our platform ensures complete transparency from donation to distribution, with full integration to Qatar's Sandi system.",
+    "steps": [
+      { "title": "Choose a Verified Campaign", "description": "Browse RACA-approved campaigns from trusted charities in Qatar." },
+      { "title": "Donate Securely", "description": "Give easily via card, bank transfer, or digital wallet with encryption." },
+      { "title": "Track Your Impact", "description": "Receive real-time updates on how your donation is being used." }
+    ],
+    "points": [
+      "Integrated with Sandi to prevent duplicate aid distribution",
+      "RACA-approved and monitored campaigns with full oversight",
+      "Regular impact reports with photos, videos, and beneficiary stories",
+      "Blockchain-verified transaction records for complete auditability"
+    ],
+    "transparencyTitle": "Complete Transparency with Sandi Integration",
+    "transparencyDescription": "Our platform uses blockchain technology to create an immutable record of every transaction, ensuring complete transparency from donor to beneficiary while integrating with Qatar's national Sandi platform.",
+    "tracking": "Transparent Donation Tracking",
+    "trackingPath": "From donor to beneficiary",
+    "startDonation": "Start Donating Now",
+    "taxNote": "All donations are processed securely and are tax-deductible in Qatar"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "description": "Find answers to common questions about Qatar's premier charity management platform.",
+    "tabs": {
+      "general": { "label": "General Questions", "emoji": "📋" },
+      "donors": { "label": "For Donors", "emoji": "🤝" },
+      "charities": { "label": "For Charities", "emoji": "🏛️" },
+      "tech": { "label": "Technical Support", "emoji": "🛠️" }
+    },
+    "groups": {
+      "general": [
+        { "question": "What is the Qatar Charity Platform?", "answer": "A digital platform connecting donors, charities and the regulator (RACA), integrated with Sandi for transparent and regulated charitable giving." },
+        { "question": "How does the platform ensure transparency?", "answer": "Every donation is recorded on a blockchain-verified ledger and tracked from donor to beneficiary with real-time updates." },
+        { "question": "Is my personal information secure?", "answer": "Yes. We use end-to-end encryption and follow Qatari data protection and compliance regulations." },
+        { "question": "What languages are supported?", "answer": "The platform is available in both Urdu and English on web and mobile." }
+      ],
+      "donors": [
+        { "question": "How can I donate?", "answer": "You can give via card, bank transfer, QR code, or digital wallet." },
+        { "question": "Can I track my donation?", "answer": "Yes, you receive instant confirmations and real-time impact updates." },
+        { "question": "Are donations tax-deductible?", "answer": "All donations are processed securely and are tax-deductible in Qatar." }
+      ],
+      "charities": [
+        { "question": "How do I register my charity?", "answer": "Create an account, upload your legal documents and licenses, and wait for RACA verification." },
+        { "question": "How do I report to RACA?", "answer": "The platform generates automated compliance and financial reports for you." }
+      ],
+      "tech": [
+        { "question": "I forgot my password. What should I do?", "answer": "Use the Forgot Password link on the login page, or contact our support team." },
+        { "question": "Which devices are supported?", "answer": "The platform works on all modern browsers and on mobile devices." }
+      ]
+    },
+    "supportTitle": "Still have questions?",
+    "supportDescription": "Our support team is ready to help you with any additional questions you might have about the platform.",
+    "contactSupport": "Contact Support"
+  },
+  "features": {
+    "badge": "Qatar's Premier Charity Platform",
+    "title": "Transforming Charitable Giving in Qatar",
+    "description": "A comprehensive digital platform integrating with Sandi to bring transparency, efficiency, and trust to charitable donations across Qatar.",
+    "stats": [
+      { "label": "Donations Processed", "description": "+15% this month" },
+      { "label": "Charities Registered", "description": "Across Qatar" },
+      { "label": "Donor Satisfaction", "description": "Based on 500+ reviews" },
+      { "label": "Regulatory Compliance", "description": "Zero violations" }
+    ],
+    "sectionTitle": "Platform Features",
+    "sectionDescription": "Advanced capabilities designed for all stakeholders in the charitable ecosystem",
+    "tabs": {
+      "all": "All Features",
+      "transparency": "Transparency",
+      "security": "Security & Compliance",
+      "sandi": "Sandi Integration",
+      "management": "Management",
+      "accessibility": "Accessibility"
+    },
+    "items": [
+      { "title": "Real-time Tracking", "description": "Follow your donation from start to finish with complete transparency." },
+      { "title": "Sandi Integration", "description": "Seamless coordination with Qatar's national assistance platform to prevent duplication." },
+      { "title": "Blockchain Security", "description": "Tamper-proof records of all transactions ensuring complete transparency." },
+      { "title": "Multi-platform Access", "description": "Web and mobile apps available in both Urdu and English." },
+      { "title": "AML & Fraud Detection", "description": "Advanced algorithms to detect and prevent suspicious activities." },
+      { "title": "Automated Reporting", "description": "Generate compliance and financial reports with a single click." },
+      { "title": "KPI Dashboards", "description": "Monitor performance metrics for charities and campaigns." },
+      { "title": "Multi-payment Options", "description": "Credit cards, bank transfers, QR codes, and digital wallets." }
+    ],
+    "testimonialTitle": "What Our Users Say",
+    "testimonialDescription": "Hear from stakeholders across the charitable ecosystem",
+    "testimonials": [
+      { "role": "Regular Donor", "quote": "As a donor, I can now see exactly where my contribution goes, which makes me more confident in giving." },
+      { "role": "Charity Administrator", "quote": "The Sandi integration has eliminated duplicate aid distribution, making our operations much more efficient." },
+      { "role": "RACA Official", "quote": "The compliance tools give us complete oversight while reducing our administrative workload significantly." }
+    ],
+    "ctaTitle": "Join Qatar's Trusted Charity Platform",
+    "registerCharity": "Register Your Charity",
+    "donate": "Make a Donation"
+  },
+  "stakeholders": {
+    "title": "A Platform for Everyone",
+    "description": "Designed to serve all stakeholders in Qatar's charitable ecosystem with transparency and efficiency.",
+    "cards": [
+      {
+        "title": "Donors",
+        "description": "Individuals and corporates united to make a difference.",
+        "items": ["Give with confidence through transparent tracking", "Flexible payment options: bank transfer, QR code", "Receive instant confirmations and real-time impact updates", "Choose from health, education, relief campaigns"],
+        "button": "Start Donating"
+      },
+      {
+        "title": "Charities",
+        "description": "Organizations managing campaigns and donations.",
+        "items": ["Create and manage donation campaigns efficiently", "Upload legal documents and licenses for verification", "Track donations and distribution to beneficiaries", "Generate automated reports for RACA compliance"],
+        "button": "Register Your Charity"
+      },
+      {
+        "title": "Authority (RACA)",
+        "description": "Regulatory body with oversight and compliance tools.",
+        "items": ["Approve or reject charity campaigns", "View all donations and campaigns in real time", "Receive automated compliance and financial reports", "Track performance through KPI dashboards"],
+        "button": "Learn About Oversight"
+      }
+    ],
+    "solutionBadge": "Integrated Solution",
+    "sandiTitle": "Seamless Sandi Integration",
+    "sandiDescription": "Our platform integrates directly with Qatar's national Sandi platform to ensure coordinated aid distribution and prevent duplication of assistance.",
+    "sandiPoints": ["Sync beneficiary data to prevent duplicate assistance", "Unified database combining Sandi and our platform", "Full visibility of all aid distribution in Qatar"],
+    "efficiency": "Coordination Efficiency",
+    "noDuplicates": "No duplicate assistance"
+  },
+  "trust": {
+    "title": "Trusted by Qatar's Charitable Community",
+    "description": "Fully integrated with Sandi for transparent, regulated charitable giving.",
+    "partnerships": "Official Partnerships",
+    "regulatoryBody": "Regulatory Body",
+    "nationalPlatform": "National Platform",
+    "impact": "Our Impact",
+    "verifiedCharities": "Verified Charities",
+    "donationsRaised": "Donations Raised",
+    "familiesHelped": "Families Helped",
+    "compliance": "Compliance",
+    "securityTitle": "Security & Trust",
+    "secure": "Secure",
+    "verified": "Verified",
+    "transparent": "Transparent",
+    "compliant": "Compliant",
+    "regulations": "100% compliant with Qatari charitable regulations",
+    "encryption": "Secure Encryption",
+    "blockchain": "Blockchain Verified"
+  }
+}

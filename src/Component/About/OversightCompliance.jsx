@@ -1,25 +1,11 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ShieldCheck, Activity, BadgeCheck } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const slides = [
-  {
-    icon: ShieldCheck,
-    title: "Transparency",
-    text: "Blockchain provides tamper-proof donation and fund tracking.",
-    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80",
-  },
-  {
-    icon: Activity,
-    title: "Real-time Monitoring",
-    text: "RACA monitors every donation flow as it happens.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Compliance",
-    text: "Every campaign is verified against national regulations.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80",
-  },
+  { icon: ShieldCheck, key: "transparency", image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80" },
+  { icon: Activity, key: "monitoring", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" },
+  { icon: BadgeCheck, key: "compliance", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80" },
 ];
 
 // Arrow button component bahar rakha hai taake har render par dobara na bane
@@ -37,6 +23,7 @@ function Arrow({ side, onClick, label, children }) {
 }
 
 export default function OversightCompliance() {
+  const { t } = useTranslation("about");
   const [i, setI] = useState(0);
   const touchX = useRef(null);
   const n = slides.length;
@@ -58,7 +45,7 @@ export default function OversightCompliance() {
           data-aos="fade-up"
           className="text-center text-3xl font-bold text-[#8b1538] sm:text-4xl md:text-5xl"
         >
-          Oversight & Compliance
+          {t("oversight.title")}
         </h2>
 
         <div
@@ -68,11 +55,11 @@ export default function OversightCompliance() {
           onTouchEnd={onTouchEnd}
           className="relative mx-auto mt-8 h-[400px] max-w-6xl overflow-hidden sm:mt-10 sm:h-[460px]"
         >
-          <Arrow side="left-0 sm:left-2" onClick={() => go(-1)} label="Previous slide">
-            <ChevronLeft size={24} />
+          <Arrow side="left-0 sm:left-2 rtl:left-auto rtl:right-0 sm:rtl:right-2" onClick={() => go(-1)} label={t("oversight.previousSlide")}>
+            <ChevronLeft size={24} className="rtl:rotate-180" />
           </Arrow>
-          <Arrow side="right-0 sm:right-2" onClick={() => go(1)} label="Next slide">
-            <ChevronRight size={24} />
+          <Arrow side="right-0 sm:right-2 rtl:right-auto rtl:left-0 sm:rtl:left-2" onClick={() => go(1)} label={t("oversight.nextSlide")}>
+            <ChevronRight size={24} className="rtl:rotate-180" />
           </Arrow>
 
           {[-1, 0, 1].map((off) => {
@@ -101,8 +88,8 @@ export default function OversightCompliance() {
                 {active && (
                   <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white sm:px-8">
                     <Icon size={56} strokeWidth={1.5} className="sm:h-16 sm:w-16" />
-                    <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{s.title}</h3>
-                    <p className="mt-3 max-w-sm text-base text-white/90 sm:text-lg">{s.text}</p>
+                    <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{t(`oversight.slides.${s.key}.title`)}</h3>
+                    <p className="mt-3 max-w-sm text-base text-white/90 sm:text-lg">{t(`oversight.slides.${s.key}.description`)}</p>
                   </div>
                 )}
               </div>
@@ -110,13 +97,13 @@ export default function OversightCompliance() {
           })}
         </div>
 
-        <div className="mt-5 flex justify-center gap-2" role="tablist" aria-label="Slides">
+        <div className="mt-5 flex justify-center gap-2" role="tablist" aria-label={t("oversight.slidesLabel")}>
           {slides.map((s, idx) => (
             <button
-              key={s.title}
+              key={s.key}
               type="button"
               onClick={() => setI(idx)}
-              aria-label={`Show ${s.title}`}
+              aria-label={t("oversight.showSlide", { title: t(`oversight.slides.${s.key}.title`) })}
               aria-selected={i === idx}
               role="tab"
               className={`h-2.5 rounded-full transition-all ${
@@ -127,7 +114,7 @@ export default function OversightCompliance() {
         </div>
 
         <p data-aos="fade-up" className="mt-5 text-center text-base text-slate-500 sm:text-lg">
-          Ensuring accountability, compliance, and trust at every step.
+          {t("oversight.description")}
         </p>
       </div>
     </section>

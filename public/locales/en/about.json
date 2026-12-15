@@ -1,0 +1,81 @@
+{
+  "hero": {
+    "badge": "Backed by RACA · Integrated with Sandi",
+    "titleLine1": "Join us in making donations",
+    "titleLine2": "transparent and impactful",
+    "subtitle": "Be part of a trusted system that ensures every donation reaches those who need it most.",
+    "donateButton": "Donate Now",
+    "campaignsButton": "View Campaigns",
+    "stats": {
+      "livesImpacted": "Lives Impacted",
+      "campaigns": "Active Campaigns",
+      "transparency": "Transparency",
+      "support": "Support Hours"
+    }
+  },
+  "whoWeAre": {
+    "title": "Who We Are",
+    "description": "We are Qatar’s trusted national donation platform, dedicated to building secure, transparent, and impactful giving experiences.",
+    "cards": {
+      "security": { "title": "Security", "description": "Every donation is encrypted, monitored, and protected under Qatar’s compliance laws." },
+      "transparency": { "title": "Transparency", "description": "Track your donations with complete visibility from donor to beneficiary." },
+      "trust": { "title": "Trust", "description": "Backed by RACA and integrated with Sandi for fairness and accountability." }
+    }
+  },
+  "mission": {
+    "title": "Our Mission",
+    "description": "To revolutionize charitable giving in Qatar by combining innovation, compliance, and compassion and ensuring every contribution reaches those in need with maximum impact.",
+    "learnMore": "Learn More"
+  },
+  "sandi": {
+    "title": "What is Sandi?",
+    "description": "Sandi is Qatar’s national platform for charitable and social aid management. It ensures fairness, security, and transparency in donations by unifying data across organizations, preventing fraud, and building trust between donors, charities, and beneficiaries.",
+    "learnMore": "Learn More",
+    "imageAlt": "Children supported through Sandi"
+  },
+  "sandiFeatures": {
+    "fairness": { "title": "Fairness & Security", "description": "Prevents duplicate beneficiaries, ensuring aid reaches those who truly need it." },
+    "records": { "title": "Unified Records", "description": "Maintains a centralized national database of all charitable transactions." },
+    "collaboration": { "title": "Collaboration", "description": "Connects charities, government, and donors for more impactful giving." }
+  },
+  "values": {
+    "title": "Mission, Vision & Values",
+    "description": "Guided by integrity, innovation, and compliance, we’re building Qatar’s most trusted and impactful digital donation ecosystem.",
+    "mission": { "title": "Mission", "description": "To provide a secure, transparent, and efficient digital donation system that ensures fairness and accountability across Qatar." },
+    "vision": { "title": "Vision", "description": "To create a future where every donation is traceable, impactful, and trusted — driving social progress in Qatar and beyond." },
+    "items": {
+      "compliance": { "title": "Compliance", "description": "Strictly aligned with RACA regulations to ensure all donations are legitimate and ethical." },
+      "transparency": { "title": "Transparency", "description": "Donors, charities, and regulators enjoy complete visibility into donation flows." },
+      "innovation": { "title": "Innovation", "description": "Integrating Blockchain, AI, and AR/VR to redefine digital giving in Qatar." }
+    }
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": {
+      "donor": { "title": "Donor", "description": "Chooses a campaign and makes a secure donation." },
+      "charity": { "title": "Charity", "description": "Receives funds and manages aid distribution." },
+      "sandi": { "title": "Sandi Sync", "description": "Ensures there are no duplicate beneficiaries." },
+      "authority": { "title": "Authority (RACA)", "description": "Monitors donations in real time." }
+    }
+  },
+  "oversight": {
+    "title": "Oversight & Compliance",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "slidesLabel": "Slides",
+    "showSlide": "Show {{title}} slide",
+    "description": "Ensuring accountability, compliance, and trust at every step.",
+    "slides": {
+      "transparency": { "title": "Transparency", "description": "Blockchain provides tamper-proof donation and fund tracking." },
+      "monitoring": { "title": "Real-time Monitoring", "description": "RACA monitors every donation flow as it happens." },
+      "compliance": { "title": "Compliance", "description": "Every campaign is verified against national regulations." }
+    }
+  },
+  "cta": {
+    "titleLine1": "Join us in making donations",
+    "titleLine2": "transparent and impactful",
+    "description": "Be part of a trusted system backed by {{raca}} and integrated with {{sandi}}.",
+    "donate": "Donate Now",
+    "register": "Register as Charity"
+  }
+}

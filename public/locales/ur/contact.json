@@ -1,0 +1,62 @@
+{
+  "hero": {
+    "title": "ہم آپ کی بات سننے کے منتظر ہیں",
+    "description": "عطیات، رسیدوں یا معاونت سے متعلق سوالات میں ہماری ٹیم آپ کی مدد کے لیے موجود ہے۔",
+    "responseTime": "ہم 24 گھنٹوں میں جواب دیتے ہیں",
+    "viewCampaigns": "مہمات دیکھیں",
+    "getStarted": "شروع کریں"
+  },
+  "form": {
+    "title": "ہم سے رابطہ کریں",
+    "description": "ہم آپ کی بات سننا چاہیں گے۔ کسی بھی سوال یا استفسار کے لیے ہم سے رابطہ کریں۔",
+    "sendMessageTitle": "ہمیں پیغام بھیجیں",
+    "responseNote": "ہم جلد از جلد جواب دیں گے",
+    "namePlaceholder": "آپ کا پورا نام",
+    "nameLabel": "آپ کا پورا نام",
+    "emailPlaceholder": "آپ کا ای میل پتہ",
+    "emailLabel": "آپ کا ای میل پتہ",
+    "chooseTopic": "موضوع منتخب کریں",
+    "topics": {
+      "donation": "عطیے سے متعلق سوال",
+      "receipt": "رسید کا مسئلہ",
+      "partnership": "شراکت داری",
+      "other": "دیگر"
+    },
+    "subject": "موضوع",
+    "messagePlaceholder": "آپ کا پیغام",
+    "messageLabel": "آپ کا پیغام",
+    "sendMessage": "پیغام بھیجیں",
+    "contactInformation": "رابطے کی معلومات",
+    "replyWithin": "عموماً 24 گھنٹوں میں جواب دیا جاتا ہے",
+    "phone": "فون",
+    "whatsappHours": "واٹس ایپ دستیاب ہے (صبح 9 سے شام 5 بجے)",
+    "office": "دفتر",
+    "officeAddress": "ویسٹ بے، سفارتی علاقہ، دوحہ، قطر",
+    "appointment": "صرف وقت لے کر تشریف لائیں",
+    "quickSupport": "فوری معاونت",
+    "receiptsTitle": "رسیدیں ڈاؤن لوڈ کریں",
+    "receiptsDescription": "اپنے عطیات کا ریکارڈ دیکھیں",
+    "historyTitle": "عطیات کی تاریخ / سوالات",
+    "historyDescription": "اپنے عطیات اور عام سوالات دیکھیں",
+    "faqTitle": "مدد چاہیے؟ سوالات دیکھیں",
+    "faqDescription": "عام سوالات کے جوابات تلاش کریں",
+    "donationCampaignSubject": "عطیے سے متعلق سوال: {{campaign}}",
+    "donationMethodSubject": "عطیے کا طریقہ: {{method}}",
+    "partnershipSubject": "کارپوریٹ شراکت داری سے متعلق سوال",
+    "donationSubject": "عطیے سے متعلق سوال",
+    "topicLabel": "موضوع"
+  },
+  "office": {
+    "title": "ہمارے دفتر تشریف لائیں",
+    "description": "ہم آسان مقام پر واقع ہیں۔ سوالات، معاونت یا ہماری ٹیم سے بالمشافہ ملاقات کے لیے دفتر تشریف لائیں۔",
+    "loadingMap": "نقشہ لوڈ ہو رہا ہے...",
+    "mapTitle": "دفتر کا مقام",
+    "headquarters": "مرکزی دفتر",
+    "addressLineOne": "ویسٹ بے، سفارتی علاقہ",
+    "addressLineTwo": "دوحہ، قطر",
+    "directions": "راستہ دیکھیں",
+    "copyAddress": "پتہ نقل کریں",
+    "copied": "پتہ نقل ہو گیا۔",
+    "copyFailed": "پتہ نقل نہیں ہو سکا۔ براہِ کرم اسے دستی طور پر نقل کریں۔"
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -7,6 +8,7 @@ import 'aos/dist/aos.css'
 // 2) Har naye page par scroll upar chala jata hai aur AOS naye elements ko dobara scan karta hai
 export default function RouteEffects() {
   const { pathname, hash } = useLocation()
+  const { t, i18n } = useTranslation()
 
   useEffect(() => {
     AOS.init({
@@ -18,6 +20,23 @@ export default function RouteEffects() {
       disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     })
   }, [])
+
+  useEffect(() => {
+    const pageKey = pathname.startsWith('/dashboard')
+      ? 'dashboard'
+      : ({
+          '/': 'home',
+          '/campaigns': 'campaigns',
+          '/about': 'about',
+          '/donor': 'donor',
+          '/contact': 'contact',
+          '/login': 'login',
+          '/signup': 'signup',
+        }[pathname] || 'notFound')
+    document.title = `${t(`pageTitles.${pageKey}`)} | ${t('brand')}`
+    const description = document.querySelector('meta[name="description"]')
+    if (description) description.setAttribute('content', t('siteDescription'))
+  }, [pathname, t, i18n.resolvedLanguage])
 
   useEffect(() => {
     if (!hash) {

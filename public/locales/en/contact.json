@@ -1,0 +1,62 @@
+{
+  "hero": {
+    "title": "We'd love to hear from you",
+    "description": "Whether it's about donations, receipts, or support — our team is here to help you.",
+    "responseTime": "We reply within 24 hours",
+    "viewCampaigns": "View Campaigns",
+    "getStarted": "Get Started"
+  },
+  "form": {
+    "title": "Get In Touch",
+    "description": "We'd love to hear from you. Reach out to us with any questions or inquiries.",
+    "sendMessageTitle": "Send us a Message",
+    "responseNote": "We'll respond as soon as possible",
+    "namePlaceholder": "Your Full Name",
+    "nameLabel": "Your full name",
+    "emailPlaceholder": "Your Email Address",
+    "emailLabel": "Your email address",
+    "chooseTopic": "Choose a Topic",
+    "topics": {
+      "donation": "Donation Inquiry",
+      "receipt": "Receipt Issue",
+      "partnership": "Partnership",
+      "other": "Other"
+    },
+    "subject": "Subject",
+    "messagePlaceholder": "Your Message",
+    "messageLabel": "Your message",
+    "sendMessage": "Send Message",
+    "contactInformation": "Contact Information",
+    "replyWithin": "Typically replies within 24 hours",
+    "phone": "Phone",
+    "whatsappHours": "WhatsApp Available (9AM - 5PM)",
+    "office": "Office",
+    "officeAddress": "West Bay, Diplomatic Area, Doha, Qatar",
+    "appointment": "Visit by appointment only",
+    "quickSupport": "Quick Support",
+    "receiptsTitle": "Download Receipts",
+    "receiptsDescription": "Access your donation records",
+    "historyTitle": "Donation History / FAQs",
+    "historyDescription": "View your contributions and common questions",
+    "faqTitle": "Need Help? Visit FAQs",
+    "faqDescription": "Find answers to common questions",
+    "donationCampaignSubject": "Donation inquiry: {{campaign}}",
+    "donationMethodSubject": "Donation method: {{method}}",
+    "partnershipSubject": "Corporate partnership inquiry",
+    "donationSubject": "Donation inquiry",
+    "topicLabel": "Topic"
+  },
+  "office": {
+    "title": "Visit Our Office",
+    "description": "We're conveniently located for your convenience. Stop by our office for inquiries, support, or to connect with our team in person.",
+    "loadingMap": "Loading Map...",
+    "mapTitle": "Office Location",
+    "headquarters": "Headquarters",
+    "addressLineOne": "West Bay, Diplomatic Area",
+    "addressLineTwo": "Doha, Qatar",
+    "directions": "Get Directions",
+    "copyAddress": "Copy Address",
+    "copied": "Address copied.",
+    "copyFailed": "Unable to copy address. Please copy it manually."
+  }
+}

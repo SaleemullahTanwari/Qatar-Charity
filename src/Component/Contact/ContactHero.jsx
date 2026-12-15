@@ -1,7 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const ContactHero = () => {
+  const { t } = useTranslation('contact')
+
   return (
     <section className="relative isolate flex min-h-[580px] w-full items-center justify-center overflow-hidden px-4 pb-16 pt-28 sm:min-h-[620px] sm:pt-32 sm:pb-20 lg:min-h-[680px] lg:py-32">
       
@@ -30,7 +33,7 @@ const ContactHero = () => {
           data-aos-duration="700"
           className="mb-5 max-w-4xl text-balance text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white drop-shadow-md min-[400px]:text-4xl sm:mb-6 sm:text-5xl sm:leading-[1.08] lg:text-6xl"
         >
-          We'd love to hear from you
+          {t('hero.title')}
         </h1>
 
         {/* Decorative Maroon Line */}
@@ -48,8 +51,7 @@ const ContactHero = () => {
           data-aos-duration="700"
           className="mb-8 max-w-3xl text-base leading-relaxed text-white/90 sm:mb-10 sm:text-lg sm:leading-relaxed lg:text-xl"
         >
-          Whether it's about donations, receipts, or support — our team 
-          is here to help you. <span className="mt-2 inline-block rounded-md bg-[#9D2855]/80 px-3 py-1 font-semibold text-white sm:mt-0">We reply within 24 hours</span>.
+          {t('hero.description')} <span className="mt-2 inline-block rounded-md bg-[#9D2855]/80 px-3 py-1 font-semibold text-white sm:mt-0">{t('hero.responseTime')}</span>.
         </p>
 
         {/* Buttons Container */}
@@ -65,7 +67,7 @@ const ContactHero = () => {
             to="/campaigns" 
             className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#801c3d] to-[#9D2855] px-8 py-3 text-base font-semibold text-white shadow-lg transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D141A] sm:w-auto"
           >
-            View Campaigns
+            {t('hero.viewCampaigns')}
           </Link>
 
           {/* Button 2: Get Started (Outline) */}
@@ -73,7 +75,7 @@ const ContactHero = () => {
             to="/signup" 
             className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-white bg-transparent px-8 py-3 text-base font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:text-[#9D2855] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D141A] sm:w-auto"
           >
-            Get Started
+            {t('hero.getStarted')}
           </Link>
 
         </div>

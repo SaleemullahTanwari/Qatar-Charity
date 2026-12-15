@@ -78,7 +78,7 @@ function CountUp({ end, suffix = "", duration = 1600 }) {
 }
 
 export default function AboutHero() {
-  const { t } = useTranslation();
+  const { t } = useTranslation("about");
 
   return (
     <section className="relative isolate flex min-h-[580px] w-full items-center justify-center overflow-hidden pt-28 pb-14 text-white sm:min-h-[620px] sm:pt-32 sm:pb-16 lg:min-h-[720px] lg:py-32">
