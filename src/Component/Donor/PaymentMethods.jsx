@@ -58,7 +58,7 @@ export default function PaymentMethods() {
                 <div className="mt-auto pt-6 w-full flex justify-center">
                   <Link
                     to={`/donate?method=${key}`}
-                    className="inline-block rounded-md bg-[#a82552] px-8 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#8b1538]"
+                    className="inline-block min-h-10 rounded-md bg-[#a82552] px-8 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#8b1538] sm:min-h-0"
                   >
                     {t('nav.donate')}
                   </Link>

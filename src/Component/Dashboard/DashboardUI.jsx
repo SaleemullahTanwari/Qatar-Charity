@@ -67,7 +67,7 @@ export function SearchBox({ value, onChange, placeholder = 'Search...' }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={t(`placeholders.${placeholder}`, placeholder)}
-        className="h-10 w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-[#19334F] placeholder:text-slate-500 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-4 rtl:pr-10"
+        className="h-10 w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-base text-[#19334F] placeholder:text-slate-500 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 sm:text-sm rtl:pl-4 rtl:pr-10"
       />
     </div>
   );
@@ -81,7 +81,7 @@ export function FilterSelect({ label, value, onChange, options, getOptionLabel }
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-4 pr-10 text-sm text-[#19334F] transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-10 rtl:pr-4"
+        className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-4 pr-10 text-base text-[#19334F] transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 sm:text-sm rtl:pl-10 rtl:pr-4"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>
@@ -145,7 +145,55 @@ export function DataTable({
   const { t } = useTranslation('dashboard');
 
   return (
-    <div className="max-h-[520px] w-full min-w-0 overflow-auto rounded-xl border border-slate-200 shadow-sm">
+    <div className="w-full min-w-0">
+      <div className="grid gap-3 sm:hidden">
+        {rows.map((row, index) => {
+          const selected = selectedKeys.includes(row[rowKey]);
+          return (
+            <article
+              key={row[rowKey]}
+              onClick={onRowClick ? () => onRowClick(row) : undefined}
+              onKeyDown={onRowClick ? (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onRowClick(row);
+                }
+              } : undefined}
+              tabIndex={onRowClick ? 0 : undefined}
+              role={onRowClick ? 'button' : undefined}
+              className={`min-w-0 rounded-xl border border-slate-200 p-4 shadow-sm ${
+                onRowClick ? 'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#762F35]' : ''
+              } ${
+                selected ? 'bg-[#E8DDD8]' : index % 2 === 0 ? 'bg-[#F2EDEA]' : 'bg-white'
+              }`}
+            >
+              <div className="mb-3 min-w-0">
+                <p className="text-xs text-slate-500">{t(`labels.${columns[0].label}`, columns[0].label)}</p>
+                <h4 className="break-words font-semibold text-[#4A3A31]">
+                  {t(`values.${row[columns[0].key]}`, row[columns[0].key])}
+                </h4>
+              </div>
+              <dl className="grid min-w-0 grid-cols-1 gap-2 text-sm">
+                {columns.slice(1).map((col) => (
+                  <div key={col.key} className="flex min-w-0 items-start justify-between gap-3">
+                    <dt className="shrink-0 text-slate-500">{t(`labels.${col.label}`, col.label)}</dt>
+                    <dd className="min-w-0 break-words text-end font-medium">
+                      {t(`values.${row[col.key]}`, row[col.key])}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          );
+        })}
+        {rows.length === 0 && (
+          <p className="rounded-xl border border-slate-200 bg-white py-8 text-center text-slate-500">
+            {t('common.noRecords')}
+          </p>
+        )}
+      </div>
+
+      <div className="hidden max-h-[520px] w-full min-w-0 overflow-auto rounded-xl border border-slate-200 shadow-sm sm:block">
       <table className="w-full min-w-[560px] border-collapse">
         <thead>
           <tr className="bg-[#762F35] text-white">
@@ -205,6 +253,7 @@ export function DataTable({
           )}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

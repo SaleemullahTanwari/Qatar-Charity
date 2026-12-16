@@ -109,7 +109,7 @@ export default function Footer() {
               placeholder={t('footer.emailPlaceholder')}
               aria-label={t('footer.emailLabel')}
               required
-              className="h-12 w-full rounded-lg border border-white/10 bg-[#2d3a52] px-4 text-sm text-white placeholder-slate-400 outline-none transition focus:border-pink-400"
+              className="h-12 w-full rounded-lg border border-white/10 bg-[#2d3a52] px-4 text-base text-white placeholder-slate-400 outline-none transition focus:border-pink-400 sm:text-sm"
             />
             <button type="submit" className="h-12 shrink-0 rounded-lg bg-gradient-to-r from-[#8b1538] to-[#b02a5a] px-7 text-sm font-semibold text-white transition hover:brightness-110">
               {t('footer.subscribe')}

@@ -97,7 +97,7 @@ const ContactPage = () => {
                   autoComplete="name"
                   name="name"
                   required
-                  className="w-full rounded-lg border border-gray-200 bg-white py-3.5 pl-12 pr-4 text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20 rtl:pl-4 rtl:pr-12"
+                  className="w-full rounded-lg border border-gray-200 bg-white py-3.5 pl-12 pr-4 text-base text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20 rtl:pl-4 rtl:pr-12"
                 />
               </div>
 
@@ -113,13 +113,13 @@ const ContactPage = () => {
                   autoComplete="email"
                   name="email"
                   required
-                  className="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-lg text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20 focus:border-[#8B1C3F] transition-colors rtl:pl-4 rtl:pr-12"
+                  className="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-lg text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20 focus:border-[#8B1C3F] transition-colors rtl:pl-4 rtl:pr-12"
                 />
               </div>
 
               {/* Choose a Topic */}
               <div className="relative">
-                <select defaultValue={donationTopic ? 'donation' : topic === 'partnership' ? 'partnership' : ''} aria-label={t('form.chooseTopic')} name="topic" className="w-full appearance-none rounded-lg border border-gray-200 bg-white px-4 py-3.5 text-slate-700 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20">
+                <select defaultValue={donationTopic ? 'donation' : topic === 'partnership' ? 'partnership' : ''} aria-label={t('form.chooseTopic')} name="topic" className="w-full appearance-none rounded-lg border border-gray-200 bg-white px-4 py-3.5 text-base text-slate-700 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20">
                   <option value="" disabled>{t('form.chooseTopic')}</option>
                   <option value="donation">{t('form.topics.donation')}</option>
                   <option value="receipt">{t('form.topics.receipt')}</option>
@@ -143,7 +143,7 @@ const ContactPage = () => {
                   name="subject"
                   defaultValue={defaultSubject}
                   required
-                  className="w-full rounded-lg border border-gray-200 bg-white py-3.5 pl-12 pr-4 text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20 rtl:pl-4 rtl:pr-12"
+                  className="w-full rounded-lg border border-gray-200 bg-white py-3.5 pl-12 pr-4 text-base text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20 rtl:pl-4 rtl:pr-12"
                 />
               </div>
 
@@ -155,7 +155,7 @@ const ContactPage = () => {
                   name="message"
                   required
                   rows="5"
-                  className="w-full resize-none rounded-lg border border-gray-200 bg-white px-4 py-3.5 text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20"
+                  className="w-full resize-none rounded-lg border border-gray-200 bg-white px-4 py-3.5 text-base text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-[#8B1C3F] focus:outline-none focus:ring-2 focus:ring-[#8B1C3F]/20"
                 ></textarea>
               </div>
 

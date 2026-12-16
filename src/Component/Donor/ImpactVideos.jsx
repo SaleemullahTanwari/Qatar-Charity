@@ -36,17 +36,17 @@ const VideoImpact = () => {
       </div>
 
       {/* --- Main Heading --- */}
-      <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] text-center mb-4 tracking-tight">
+      <h2 className="mb-4 text-3xl text-center font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-5xl">
         {t('donor.impact.title')}
       </h2>
 
       {/* --- Subheading --- */}
-      <p className="text-slate-500 text-center text-base md:text-lg mb-14 max-w-2xl">
+      <p className="mb-14 max-w-2xl text-center text-base text-slate-500 sm:text-lg">
         {t('donor.impact.description')}
       </p>
 
       {/* --- Video Cards Grid --- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-7xl">
+      <div className="grid w-full max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
           <div 
             key={video.id} 
@@ -63,13 +63,13 @@ const VideoImpact = () => {
             <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors duration-300" />
 
             {/* Top Info (Avatar & Title) */}
-            <div className="absolute top-0 left-0 w-full p-4 flex items-start gap-3 bg-gradient-to-b from-black/80 to-transparent z-10">
+            <div className="absolute top-0 start-0 w-full p-4 flex items-start gap-3 bg-gradient-to-b from-black/80 to-transparent z-10">
               {video.avatar && (
                 <div className="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-lg shrink-0">
                   {video.avatar}
                 </div>
               )}
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-white font-bold text-sm md:text-base leading-tight line-clamp-2">
                   {t(`donor.impact.videos.${video.key}.title`)}
                 </h3>
@@ -88,7 +88,7 @@ const VideoImpact = () => {
 
             {/* Bottom Right "Watch on YouTube" (Sirf 1st aur 3rd card ke liye) */}
             {(video.id === 1 || video.id === 3) && (
-              <div className="absolute bottom-4 right-4 z-10">
+              <div className="absolute bottom-4 end-4 z-10">
                 <div className="bg-black/70 hover:bg-black/90 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors">
                   {t('donor.impact.watchOn')}
                   {/* YouTube SVG Icon */}
@@ -101,7 +101,7 @@ const VideoImpact = () => {
 
             {/* Bottom Left "Watch on" (Agar 1st card ke liye exact CBS style chahiye) */}
             {video.id === 1 && (
-              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 text-white font-semibold text-sm bg-black/50 px-3 py-1.5 rounded backdrop-blur-sm">
+              <div className="absolute bottom-4 start-4 z-10 flex items-center gap-2 text-white font-semibold text-sm bg-black/50 px-3 py-1.5 rounded backdrop-blur-sm">
                  {t('donor.impact.watchOn')}
                  <span className="flex items-center gap-1 font-bold">
                    <Play size={14} className="fill-white" /> YouTube

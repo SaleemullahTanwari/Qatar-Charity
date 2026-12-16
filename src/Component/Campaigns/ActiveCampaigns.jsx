@@ -114,7 +114,7 @@ export default function ActiveCampaigns() {
                     onError={(e) => (e.currentTarget.style.display = 'none')}
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-[#762638] px-3.5 py-1 text-xs font-semibold text-white">
+                  <span className="absolute end-3 top-3 rounded-full bg-[#762638] px-3.5 py-1 text-xs font-semibold text-white">
                     {t(`active.items.${c.key}.tag`)}
                   </span>
                 </div>

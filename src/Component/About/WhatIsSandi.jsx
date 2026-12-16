@@ -5,7 +5,7 @@ export default function WhatIsSandi() {
   const { t } = useTranslation("about");
 
   return (
-    <section className="section w-full bg-[#f3eeea]">
+    <section className="section w-full overflow-x-clip bg-[#f3eeea]">
       <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div data-aos="fade-right">
           <h2 className="text-4xl font-extrabold tracking-tight text-[#5a3a2a] sm:text-5xl md:text-6xl">

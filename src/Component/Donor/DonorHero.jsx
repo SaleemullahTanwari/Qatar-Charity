@@ -101,10 +101,12 @@ export default function DonorHero() {
             onClick={() => setActive(i)}
             aria-label={t('donor.hero.slideLabel', { number: i + 1 })}
             aria-current={i === active}
-            className={`h-3 rounded-full transition-all duration-300 ${
+            className="flex h-10 w-10 items-center justify-center sm:h-3 sm:w-auto"
+          >
+            <span className={`h-3 rounded-full transition-all duration-300 ${
               i === active ? 'w-8 bg-white' : 'w-3 bg-white/50 hover:bg-white/80'
-            }`}
-          />
+            }`} />
+          </button>
         ))}
       </div>
     </section>

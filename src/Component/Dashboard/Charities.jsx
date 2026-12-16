@@ -35,10 +35,10 @@ export default function Charities() {
       <PageTitle>Charity Management</PageTitle>
 
       <div className="mb-8">
-        <ActionButton color="maroon">Upload Document</ActionButton>
+        <ActionButton className="w-full sm:w-auto" color="maroon">Upload Document</ActionButton>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         <StatCard label="Total Campaigns" value="12" />
         <StatCard label="Funds Raised" value="$150,000" />
         <StatCard label="Documents Verified" value="Yes" />

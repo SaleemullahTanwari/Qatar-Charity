@@ -36,10 +36,10 @@ export default function Reports() {
     <div className="w-full pb-10">
       <PageTitle>Reports &amp; Compliance</PageTitle>
 
-      <div className="flex flex-wrap items-center gap-4 mb-8">
-        <ActionButton color="maroon">Generate Report</ActionButton>
-        <ActionButton color="blue">Download PDF</ActionButton>
-        <ActionButton color="green">Export Excel</ActionButton>
+      <div className="mb-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <ActionButton className="w-full sm:w-auto" color="maroon">Generate Report</ActionButton>
+        <ActionButton className="w-full sm:w-auto" color="blue">Download PDF</ActionButton>
+        <ActionButton className="w-full sm:w-auto" color="green">Export Excel</ActionButton>
       </div>
 
       <Card>

@@ -29,7 +29,7 @@ export default function MissionVisionValues() {
           ))}
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {values.map(({ icon: Icon, key, bg }, i) => (
             <div key={key} data-aos="fade-up" data-aos-delay={i * 120}>
             <div className={`flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br ${bg} p-6 text-center sm:min-h-[300px] sm:p-8 text-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl`}>

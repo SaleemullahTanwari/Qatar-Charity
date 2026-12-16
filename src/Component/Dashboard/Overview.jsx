@@ -52,7 +52,7 @@ function FilterSelect({ label, value, onChange, options }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none w-full bg-white border border-gray-200 rounded-lg pl-3 pr-9 py-1.5 text-sm text-[#1E293B] focus:outline-none focus:border-[#762F35] cursor-pointer rtl:pl-9 rtl:pr-3"
+        className="appearance-none w-full bg-white border border-gray-200 rounded-lg pl-3 pr-9 py-1.5 text-base text-[#1E293B] focus:outline-none focus:border-[#762F35] cursor-pointer sm:text-sm rtl:pl-9 rtl:pr-3"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>
@@ -108,7 +108,7 @@ export default function Overview() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('placeholders.overviewSearch')}
-            className="w-full bg-white border border-gray-200 rounded-lg pl-9 pr-3 py-1.5 text-sm text-[#1E293B] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] rtl:pl-3 rtl:pr-9"
+            className="w-full bg-white border border-gray-200 rounded-lg pl-9 pr-3 py-1.5 text-base text-[#1E293B] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] sm:text-sm rtl:pl-3 rtl:pr-9"
           />
         </div>
 

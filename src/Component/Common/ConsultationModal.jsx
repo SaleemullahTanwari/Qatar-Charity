@@ -108,7 +108,7 @@ function Field({ label, required, error, children }) {
 }
 
 const inputBase =
-  "w-full rounded-xl border text-sm text-[#3b2323] placeholder:text-[#9b8a87] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762638] focus:ring-2 focus:ring-[#762638]/15";
+  "w-full rounded-xl border text-base text-[#3b2323] placeholder:text-[#9b8a87] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762638] focus:ring-2 focus:ring-[#762638]/15 sm:text-sm";
 const okStyle = "border-[#e5dcd8] bg-white";
 const errStyle = "border-rose-200 bg-rose-50";
 
@@ -399,7 +399,7 @@ export default function ConsultationModal({ open, onClose }) {
                             type="button"
                             onClick={() => removeFile(i)}
                             aria-label={t("supportForm.removeFile", { name: f.name })}
-                            className="text-[#9b8a87] transition hover:text-red-600"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center text-[#9b8a87] transition hover:text-red-600"
                           >
                             <Trash2 size={16} />
                           </button>

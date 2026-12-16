@@ -12,10 +12,10 @@ export default function SandiFeatures() {
 
   return (
     <section className="section w-full bg-[#f3eeea] pt-0">
-      <div className="wrap grid gap-6 md:grid-cols-3 lg:gap-8">
+      <div className="wrap grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {cards.map(({ icon: Icon, key, image }, i) => (
           <div key={key} data-aos="fade-up" data-aos-delay={i * 120}>
-          <div className="group relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#5a2a30] px-6 py-10 text-center sm:h-[390px] sm:px-8 text-white shadow-lg transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
+          <div className="group relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#5a2a30] px-6 py-10 text-center sm:min-h-[390px] sm:px-8 text-white shadow-lg transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl lg:h-[390px]">
             <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{ backgroundImage: `url('${image}')` }} />
             <div className="absolute inset-0 bg-gradient-to-b from-[#6a3038]/60 to-[#4a1f26]/85" />
             <div className="relative z-10 flex flex-col items-center">

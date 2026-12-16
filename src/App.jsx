@@ -24,7 +24,7 @@ import Reports from './Component/Dashboard/Reports'
 import Settings from './Component/Dashboard/Settings'
 
 const SiteLayout = () => (
-  <div className="flex min-h-screen flex-col">
+  <div className="flex min-h-dvh flex-col">
     <Navbar />
     <main className="flex-1">
       <Outlet />

@@ -192,7 +192,7 @@ function ConfirmDeleteModal({ campaign, onClose, onConfirm }) {
 /* ---------- page ---------- */
 
 const inputCls =
-  'h-10 w-full rounded-lg border bg-white px-4 text-sm text-[#19334F] placeholder:text-slate-400 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20';
+  'h-10 w-full rounded-lg border bg-white px-4 text-base text-[#19334F] placeholder:text-slate-400 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 sm:text-sm';
 
 export default function ManageCampaigns() {
   const { t, i18n } = useTranslation('dashboard');

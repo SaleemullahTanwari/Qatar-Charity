@@ -53,7 +53,7 @@ export default function OversightCompliance() {
           data-aos-delay="100"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className="relative mx-auto mt-8 h-[400px] max-w-6xl overflow-hidden sm:mt-10 sm:h-[460px]"
+          className="relative mx-auto mt-8 h-[420px] max-w-6xl overflow-hidden sm:mt-10 sm:h-[460px]"
         >
           <Arrow side="left-0 sm:left-2 rtl:left-auto rtl:right-0 sm:rtl:right-2" onClick={() => go(-1)} label={t("oversight.previousSlide")}>
             <ChevronLeft size={24} className="rtl:rotate-180" />
@@ -71,7 +71,7 @@ export default function OversightCompliance() {
               <div
                 key={idx}
                 aria-hidden={!active}
-                className="absolute left-1/2 top-1/2 h-[360px] w-[min(68vw,520px)] overflow-hidden rounded-3xl bg-cover bg-center shadow-2xl transition-all duration-500 sm:h-[420px] sm:w-[min(78vw,520px)]"
+                className="absolute left-1/2 top-1/2 h-[380px] w-[min(84vw,520px)] overflow-hidden rounded-3xl bg-cover bg-center shadow-2xl transition-all duration-500 sm:h-[420px] sm:w-[min(78vw,520px)]"
                 style={{
                   backgroundImage: `url('${s.image}')`,
                   transform: `translate(calc(-50% + ${off * 19.6}%), -50%) scale(${active ? 1 : 0.8})`,
@@ -106,10 +106,14 @@ export default function OversightCompliance() {
               aria-label={t("oversight.showSlide", { title: t(`oversight.slides.${s.key}.title`) })}
               aria-selected={i === idx}
               role="tab"
-              className={`h-2.5 rounded-full transition-all ${
-                i === idx ? "w-7 bg-[#8b1538]" : "w-2.5 bg-slate-300 hover:bg-slate-400"
-              }`}
-            />
+              className="flex h-10 w-10 items-center justify-center sm:h-2.5 sm:w-auto"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all ${
+                  i === idx ? "w-7 bg-[#8b1538]" : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

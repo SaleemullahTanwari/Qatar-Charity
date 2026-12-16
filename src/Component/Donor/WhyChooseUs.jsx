@@ -26,7 +26,7 @@ const WhyChooseUs = () => {
 
   return (
     // Main Background Container (Light Pinkish)
-    <div className="min-h-screen bg-[#FDF7FA] py-16 px-4 md:px-8 flex flex-col items-center font-sans">
+    <div className="min-h-dvh bg-[#FDF7FA] py-16 px-4 md:px-8 flex flex-col items-center font-sans">
       
       {/* --- Top Section: Heading --- */}
       <div className="text-center max-w-3xl mx-auto mb-14">

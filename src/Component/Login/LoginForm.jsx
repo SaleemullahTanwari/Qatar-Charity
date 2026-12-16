@@ -40,7 +40,7 @@ export default function LoginForm() {
                   type="email"
                   id="email"
                   placeholder={t('auth.emailPlaceholder')}
-                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-md text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-4 rtl:pr-11"
+                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-md text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-4 rtl:pr-11"
                 />
               </div>
             </div>
@@ -58,7 +58,7 @@ export default function LoginForm() {
                   type={showPassword ? 'text' : 'password'}
                   id="password"
                   placeholder={t('auth.passwordPlaceholder')}
-                  className="w-full pl-11 pr-12 py-2.5 bg-white border border-gray-300 rounded-md text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-12 rtl:pr-11"
+                  className="w-full pl-11 pr-12 py-2.5 bg-white border border-gray-300 rounded-md text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-12 rtl:pr-11"
                 />
                 <button
                   type="button"

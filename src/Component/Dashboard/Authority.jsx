@@ -72,11 +72,11 @@ export default function Authority() {
       <Card className="mb-6">
         <CardTitle className="mb-4">Campaign Approvals</CardTitle>
 
-        <div className="flex justify-end gap-3 mb-5">
-          <ActionButton color="green" onClick={() => updateSelected('Approved')}>
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
+          <ActionButton className="w-full sm:w-auto" color="green" onClick={() => updateSelected('Approved')}>
             Approve Selected
           </ActionButton>
-          <ActionButton color="red" onClick={() => updateSelected('Rejected')}>
+          <ActionButton className="w-full sm:w-auto" color="red" onClick={() => updateSelected('Rejected')}>
             Reject Selected
           </ActionButton>
         </div>

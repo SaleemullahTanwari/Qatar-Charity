@@ -10,7 +10,7 @@ export default function SignupForm() {
 
   return (
     // Section background aur padding (Login form ki tarah compact)
-    <section className="bg-[#801C3B] flex items-center justify-center py-12 pt-24 px-4 sm:px-6 lg:px-8 font-sans min-h-screen">
+    <section className="bg-[#801C3B] flex items-center justify-center py-12 pt-24 px-4 sm:px-6 lg:px-8 font-sans min-h-dvh">
       
       {/* Form Card: Width same rakhi hai (max-w-[800px]) */}
       <div className="w-full max-w-[800px] bg-white rounded-xl shadow-2xl overflow-hidden">
@@ -39,7 +39,7 @@ export default function SignupForm() {
                   type="text"
                   id="fullName"
                   placeholder={t('auth.fullNamePlaceholder')}
-                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-md text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-4 rtl:pr-11"
+                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-md text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-4 rtl:pr-11"
                 />
               </div>
             </div>
@@ -57,7 +57,7 @@ export default function SignupForm() {
                   type="email"
                   id="email"
                   placeholder={t('auth.emailPlaceholder')}
-                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-md text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-4 rtl:pr-11"
+                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-md text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-4 rtl:pr-11"
                 />
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function SignupForm() {
                   type={showPassword ? 'text' : 'password'}
                   id="password"
                   placeholder={t('auth.passwordPlaceholder')}
-                  className="w-full pl-11 pr-12 py-2.5 bg-white border border-gray-300 rounded-md text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-12 rtl:pr-11"
+                  className="w-full pl-11 pr-12 py-2.5 bg-white border border-gray-300 rounded-md text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-12 rtl:pr-11"
                 />
                 <button
                   type="button"
@@ -100,7 +100,7 @@ export default function SignupForm() {
                   type={showConfirmPassword ? 'text' : 'password'}
                   id="confirmPassword"
                   placeholder={t('auth.confirmPasswordPlaceholder')}
-                  className="w-full pl-11 pr-12 py-2.5 bg-white border border-gray-300 rounded-md text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-12 rtl:pr-11"
+                  className="w-full pl-11 pr-12 py-2.5 bg-white border border-gray-300 rounded-md text-base text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#801C3B]/20 focus:border-[#801C3B] transition-colors rtl:pl-12 rtl:pr-11"
                 />
                 <button
                   type="button"

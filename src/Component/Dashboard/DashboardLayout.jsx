@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -37,8 +37,25 @@ export default function DashboardLayout() {
   const nextLanguage = activeLanguage === 'ur' ? 'en' : 'ur';
   const nextLanguageLabel = nextLanguage === 'en' ? 'englishShort' : 'urduShort';
 
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [sidebarOpen]);
+
   return (
-    <div className="flex min-h-screen bg-[#F3F0ED] font-sans">
+    <div className="flex min-h-dvh bg-[#F3F0ED] font-sans">
       {/* MOBILE OVERLAY */}
       {sidebarOpen && (
         <div
@@ -49,6 +66,7 @@ export default function DashboardLayout() {
 
       {/* SIDEBAR */}
       <aside
+        id="dashboard-sidebar"
         className={`fixed inset-y-0 left-0 z-30 flex w-64 max-w-[calc(100vw-2rem)] flex-col bg-[#762F35] text-white transition-transform duration-200 rtl:left-auto rtl:right-0 lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : isRtl ? 'translate-x-full' : '-translate-x-full'
         }`}
@@ -56,7 +74,8 @@ export default function DashboardLayout() {
         <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:h-20 sm:px-6">
           <h1 className="text-xl font-bold tracking-wide sm:text-2xl">{t('title')}</h1>
           <button
-            className="lg:hidden text-white/80 hover:text-white"
+            className="flex h-10 w-10 items-center justify-center text-white/80 hover:text-white lg:hidden"
+            type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label={t('closeMenu')}
           >
@@ -88,13 +107,16 @@ export default function DashboardLayout() {
       </aside>
 
       {/* MAIN CONTENT */}
-      <div className="flex-1 lg:ml-64 rtl:lg:ml-0 rtl:lg:mr-64 flex flex-col min-h-screen min-w-0">
+      <div className="flex-1 lg:ml-64 rtl:lg:ml-0 rtl:lg:mr-64 flex min-h-dvh min-w-0 flex-col">
         {/* HEADER */}
         <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between bg-white px-4 shadow-sm sm:h-20 sm:px-5 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
-              className="lg:hidden text-[#4A3A31]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center text-[#4A3A31] lg:hidden"
+              type="button"
               onClick={() => setSidebarOpen(true)}
+              aria-expanded={sidebarOpen}
+              aria-controls="dashboard-sidebar"
               aria-label={t('openMenu')}
             >
               <Menu size={24} />
@@ -111,7 +133,7 @@ export default function DashboardLayout() {
               type="button"
               onClick={() => i18n.changeLanguage(nextLanguage)}
               aria-label={nextLanguage === 'ur' ? 'Switch to Urdu' : 'Switch to English'}
-              className="lang-btn inline-flex h-9 min-w-[64px] items-center justify-center rounded-lg border border-slate-800 px-4 py-0 leading-none font-semibold text-slate-800 transition hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-[#8B1538] focus-visible:ring-offset-2"
+              className="lang-btn inline-flex h-10 min-w-[64px] items-center justify-center rounded-lg border border-slate-800 px-4 py-0 leading-none font-semibold text-slate-800 transition hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-[#8B1538] focus-visible:ring-offset-2 lg:h-9"
             >
               <span
                 lang={nextLanguage}
@@ -124,14 +146,15 @@ export default function DashboardLayout() {
             </button>
 
             <button
-              className="relative text-[#762F35] hover:opacity-80 transition"
+              className="relative flex h-10 w-10 shrink-0 items-center justify-center text-[#762F35] transition hover:opacity-80 lg:inline-block lg:h-auto lg:w-auto"
+              type="button"
               aria-label={t('notifications')}
             >
               <Bell size={24} strokeWidth={1.6} />
               <span className="absolute -top-0.5 right-0 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
             </button>
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#762F35] text-sm font-bold text-white sm:h-10 sm:w-10 sm:text-base">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#762F35] text-sm font-bold text-white sm:h-10 sm:w-10 sm:text-base">
               A
             </div>
           </div>

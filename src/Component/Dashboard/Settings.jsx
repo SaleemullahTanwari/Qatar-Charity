@@ -11,7 +11,7 @@ const sections = [
 ];
 
 const inputClass =
-  'w-full h-11 px-4 border border-slate-700 rounded-lg text-[15px] text-[#19334F] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20';
+  'w-full h-11 px-4 border border-slate-700 rounded-lg text-base text-[#19334F] placeholder:text-slate-500 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 sm:text-[15px]';
 const labelClass = 'block text-[14px] font-medium text-[#4A3A31] mb-1.5';
 
 export default function Settings() {

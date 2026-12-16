@@ -41,7 +41,7 @@ const engagementFor = (amount) => {
 const emptyForm = { name: '', type: 'Individual', total: '' };
 
 const fieldInput =
-  'w-full h-11 px-4 bg-white border border-gray-200 rounded-lg text-[15px] text-[#19334F] placeholder:text-slate-400 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 transition';
+  'w-full h-11 px-4 bg-white border border-gray-200 rounded-lg text-base text-[#19334F] placeholder:text-slate-400 focus:outline-none focus:border-[#762F35] focus:ring-2 focus:ring-[#762F35]/20 transition sm:text-[15px]';
 const fieldLabel = 'block text-[14px] font-medium text-[#5A4030] mb-1.5';
 
 export default function Donors() {
@@ -118,8 +118,8 @@ export default function Donors() {
         </FilterBar>
 
         <div className="flex flex-wrap items-center gap-3 mt-4 mb-5">
-          <ActionButton color="maroon" onClick={openModal}>Add New Donor</ActionButton>
-          <ActionButton color="green" onClick={handleExport}>Export Donor Report</ActionButton>
+          <ActionButton className="w-full sm:w-auto" color="maroon" onClick={openModal}>Add New Donor</ActionButton>
+          <ActionButton className="w-full sm:w-auto" color="green" onClick={handleExport}>Export Donor Report</ActionButton>
         </div>
 
         <DataTable columns={columns} rows={rows} rowKey="id" />
@@ -149,14 +149,14 @@ export default function Donors() {
                   id="donor-type"
                   value={form.type}
                   onChange={(e) => setForm({ ...form, type: e.target.value })}
-                  className={`${fieldInput} appearance-none pr-10 cursor-pointer`}
+                  className={`${fieldInput} appearance-none pr-10 cursor-pointer rtl:pl-10 rtl:pr-4`}
                 >
                   <option value="Individual">{t('values.Individual')}</option>
                   <option value="Corporate">{t('values.Corporate')}</option>
                 </select>
                 <ChevronDown
                   size={18}
-                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#19334F]"
+                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#19334F] rtl:right-auto rtl:left-3.5"
                 />
               </div>
             </div>

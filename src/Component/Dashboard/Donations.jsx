@@ -299,7 +299,7 @@ function FilterSelect({ label, value, onChange, options }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-4 pr-10 text-sm text-[#19334F] transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-10 rtl:pr-4"
+        className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white py-2 pl-4 pr-10 text-base text-[#19334F] transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 sm:text-sm rtl:pl-10 rtl:pr-4"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>
@@ -360,7 +360,7 @@ function ModalShell({ title, onClose, children, maxWidth = 'max-w-lg' }) {
 /* ---------- add donation modal ---------- */
 
 const inputCls =
-  'h-10 w-full rounded-lg border bg-white px-3.5 text-sm text-[#19334F] placeholder:text-slate-400 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20';
+  'h-10 w-full rounded-lg border bg-white px-3.5 text-base text-[#19334F] placeholder:text-slate-400 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 sm:text-sm';
 
 function FormField({ label, error, children }) {
   return (
@@ -651,7 +651,7 @@ export default function Donations() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('placeholders.donationSearch')}
-              className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-4 text-sm text-[#19334F] placeholder:text-slate-500 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 rtl:pl-4 rtl:pr-10"
+              className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-4 text-base text-[#19334F] placeholder:text-slate-500 transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#762F35] focus:outline-none focus:ring-2 focus:ring-[#762F35]/20 sm:text-sm rtl:pl-4 rtl:pr-10"
             />
           </div>
 
