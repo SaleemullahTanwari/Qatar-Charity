@@ -26,7 +26,7 @@ export default function Testimonials() {
           {t('testimonials.title')}
         </h2>
 
-        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {people.map((p, i) => (
             <div key={p.name} data-aos="fade-up" data-aos-delay={i * 120}>
             <div

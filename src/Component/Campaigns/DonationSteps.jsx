@@ -17,7 +17,7 @@ export default function DonationSteps() {
           {t('steps.title')}
         </h2>
 
-        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {steps.map(({ icon: Icon, color, key }, i) => (
             <div key={key} data-aos="fade-up" data-aos-delay={i * 120}>
             <div className="flex h-full flex-col items-center rounded-2xl bg-[#f8f9fb] px-6 py-10 text-center shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">

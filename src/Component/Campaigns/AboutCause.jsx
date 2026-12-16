@@ -4,7 +4,7 @@ export default function AboutCause() {
   const { t } = useTranslation('campaigns')
 
   return (
-    <section className="section bg-[#f8f9fb]">
+    <section className="section overflow-x-clip bg-[#f8f9fb]">
       <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Image */}
         <div data-aos="fade-right" className="h-[240px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#c9a9a6] to-[#8b5e57] shadow-xl sm:h-[340px] lg:h-[420px]">
